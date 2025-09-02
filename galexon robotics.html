@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galexon Robotics - Chennai</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background-color: #f5f7fa;
+    }
+
+    /* ================= TOP BAR ================= */
+    .top-bar {
+      background: #f7f4f4;
+      padding: 10px 20px;
+      border-bottom: 1px solid #eee;
+    }
+    .top-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .contact-info {
+      display: flex;
+      gap: 20px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .contact-item a {
+      color: #14adee;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-quote {
+      background: #fa9000;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* ================= HEADER ================= */
+    .header-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 0;
+    }
+    .logo img {
+      max-height: 60px;
+    }
+
+    /* ================= NAVIGATION ================= */
+    nav {
+      background: #e7edff;
+      color: #000000;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+    }
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-menu li {
+      position: relative;
+    }
+    .nav-menu a {
+      color: #0c0b0b;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 5px;
+    }
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      background: #fa9000;
+    }
+    .btn-download {
+      background: #14adee;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown-menu {
+      list-style-type: none;
+      margin: 0;
+      padding: 8px 0;
+      background: #fff;
+      box-shadow: 0 8px 32px rgba(36,180,210,0.11);
+      border-radius: 12px;
+      min-width: 250px;
+      position: absolute;
+      z-index: 99;
+      display: none;
+      flex-direction: column;
+    }
+    .dropdown-menu li {
+      width: 100%;
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 10px 26px;
+      color: #23262e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .dropdown-menu li a:hover {
+      background: #eaf6fa;
+      color: #fa9000;
+      border-radius: 7px;
+    }
+    .nav-menu li:hover > .dropdown-menu {
+      display: block;
+      left: 0;
+      top: 44px;
+    }
+    .submenu {
+      display: none;
+      position: absolute;
+      left: 100%;
+      top: 0;
+      min-width: 250px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(36,180,210,0.1);
+    }
+    .dropdown-menu li.has-submenu:hover > .submenu {
+      display: block;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .robotics-hero {
+      background: #e0e3e6;
+      color: #fff;
+      text-align: center;
+      padding: 70px 0 40px 0;
+      min-height: 280px;
+      position: relative;
+    }
+    .robotics-hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+    }
+    .robotics-breadcrumb {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      margin: 20px 0;
+    }
+    .robotics-hero-watermark {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      transform: translate(-50%, -15%);
+      width: 100%;
+      text-align: center;
+      z-index: 1;
+      opacity: 0.3;
+    }
+    .robotics-hero-logo {
+      font-size: 7vw;
+      font-weight: 900;
+      color: #01121f;
+    }
+    .robotics-hero-subtext {
+      font-size: 3vw;
+      font-weight: 800;
+      color: #fa9000;
+    }
+
+    /* ================= FEATURE ROW ================= */
+    .feature-row-bg {
+      background: #cdf7fe;
+      padding: 42px 0 56px 0;
+    }
+    .feature-row-container {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .feature-img-col {
+      flex: 1 1 420px;
+      max-width: 520px;
+    }
+    .feature-img-col img {
+      width: 100%;
+      border-radius: 13px;
+      box-shadow: 0 8px 32px rgba(36,180,210,0.09);
+    }
+    .feature-content-col {
+      flex: 1 1 520px;
+      text-align: left;
+    }
+    .feature-title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #fa9000;
+      margin-bottom: 22px;
+    }
+    .feature-desc {
+      font-size: 1.09rem;
+      color: #23262f;
+      line-height: 1.54;
+      margin-bottom: 28px;
+    }
+    .feature-btn-orange {
+      background: #fa9000;
+      color: #fff;
+      padding: 15px 37px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .feature-btn-orange:hover {
+      background: #ec7d12;
+    }
+
+    /* ================= BENEFITS SECTION ================= */
+    .benefits-section {
+      background-color: #dff7ff;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .benefits-section h2 {
+      color: #f47b20;
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+    .benefits-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .benefit-item {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .benefit-item:hover {
+      transform: translateY(-5px);
+    }
+    .benefit-item i {
+      font-size: 40px;
+      color: #f47b20;
+      margin-bottom: 15px;
+    }
+    .benefit-item p {
+      font-size: 1rem;
+      color: #333;
+      margin: 0;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .feature-row-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- HEADER -->
+  <header>
+    <div class="top-bar">
+      <div class="top-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <svg width="24" height="24" fill="none"><path d="M11 13.5c1.5 5.5 5.5 9.5 11 11l2.5-2.5c.5-.5 1.1-.7 1.7-.5 1 .3 2.1.5 3.1.5.8 0 1.2.4 1.2 1.2V29c0 1.1-.9 2-2 2C14.6 31 7 23.4 7 14c0-1.1.9-2 2-2h3.5c.8 0 1.2.4 1.2 1.2 0 1 .2 2.1.5 3.1.1.6 0 1.2-.5 1.7l-2.5 2.5Z" stroke="#14adee" stroke-width="2"/></svg>
+            <span>Call Us Now:</span>
+            <a href="tel:+917200046755">+91 7200046755</a>
+          </div>
+          <div class="contact-item">
+            <svg width="24" height="24" fill="none"><rect x="8" y="12" width="24" height="16" rx="2" stroke="#14adee" stroke-width="2"/><path d="M8.8 13.2l11.2 8.4 11.2-8.4" stroke="#14adee" stroke-width="2"/></svg>
+            <span>Send Mail Us:</span>
+            <a href="mailto:info@galexon.com">info@galexon.com</a>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a href="#contact" class="btn-quote">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-container">
+      <div class="logo">
+        <img src="images/Galexon Logo.png" alt="Galexon Group of Companies" />
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="has-dropdown">
+          <a href="#">Services</a>
+           <ul class="dropdown-menu">
+          <li class="has-submenu">
+            <a href="dropdown menu.html" class="dropdown-item">
+              Galexon Engineering Industries
+              <span class="submenu-arrow"></span>
+            </a>
+            <ul class="submenu">
+              <li><a href="dropdown menu.html">New Product Development</a></li>
+              <li><a href="dropdown menu.html">Reverse Engineering</a></li>
+              <li><a href="dropdown menu.html">Corporate Training</a></li>
+              
+            </ul>
+          </li>
+          <li class="has-submenu">
+  <a href="#">Galexon Robotics</a>
+  <ul class="submenu">
+    <li><a href="galexon robotics.html">Robotic Welding Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Tending Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Material Handling Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Spray Painting Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Assembly line Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Glue Dispensing Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Vision cobots for inspection</a></li>
+    <li><a href="galexon robotics.html">Industry Robots and PLC Programming</a></li>
+  </ul>
+</li>
+
+          <li><a href="mechanical-training.html" class="dropdown-item">Mechanical Industrial Training</a></li>
+          </ul>
+        </li>
+        <li><a href="products.html">Our Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mechanical-industrial-training.html">Mechanical Industrial Training</a></li>
+        
+
+      </ul>
+      <a href="images/Galexon-Robotics-broucher.pdf" class="btn-download">Download Brochure</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="robotics-hero">
+    <div class="robotics-hero-content">
+      <h1>Galexon Robotics</h1>
+      <nav class="robotics-breadcrumb">
+        <span>HOME</span>
+        <span class="chevron">&gt;</span>
+        <span class="current">GALEXON ROBOTICS</span>
+      </nav>
+      <div class="robotics-hero-watermark">
+        <span class="robotics-hero-logo">Galexon</span>
+        <span class="robotics-hero-subtext">ROBOTICS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE SECTION -->
+  <section class="feature-row-bg">
+    <div class="feature-row-container">
+      <div class="feature-img-col">
+        <img src="images/robotic roboc.jpg" alt="Robotic Welding Automation" />
+      </div>
+      <div class="feature-content-col">
+        <h2 class="feature-title">Robotic Welding Automation <br>(TIG/MIG/SPOT/Laser)</h2>
+        <p class="feature-desc">
+          Robotic Welding finds Applications in various industries, including Automotive, Aerospace, Heavy Machinery, Construction, Energy, Electronics, Medical Devices, Furniture, Shipbuilding, and Oil &amp; Gas. It offers advantages like precision, efficiency, and improved weld quality, making it an indispensable technology for modern manufacturing processes. Step into the future of welding with us!
+        </p>
+        <a href="#" class="feature-btn-orange">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+<section class="benefits-section">
+  <h2 class="benefits-title">Benefits</h2>
+  <div class="benefits-box-list">
+    <div class="benefit-box">
+      <img src="images/welding-machine.png" alt="Precision Welding" class="benefit-box-icon" />
+      <div class="benefit-box-text">Precision welding, minimal human error</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/productivity.png" alt="Productivity" class="benefit-box-icon" />
+      <div class="benefit-box-text">Increased productivity,<br>continuous operation</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/save-money.png" alt="Cost Saving" class="benefit-box-icon" />
+      <div class="benefit-box-text">Cost savings, improved ROI.</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/shield.png" alt="Safety" class="benefit-box-icon" />
+      <div class="benefit-box-text">Enhanced safety, reduced hazards</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/quality-control.png" alt="Quality" class="benefit-box-icon" />
+      <div class="benefit-box-text">Consistent quality, standardized output</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.benefits-section {
+  background: #cde3ea; /* Light blue background */
+  padding: 60px 20px; /* Increased top and bottom padding */
+  text-align: center; /* Center text */
+}
+.benefits-title {
+  color: #f47b20; /* Title color */
+  font-size: 2.5rem; /* Increased title font size */
+  font-weight: 900; /* Title font weight */
+  margin-bottom: 40px; /* Increased space below title */
+  letter-spacing: .03em; /* Letter spacing */
+}
+.benefits-box-list {
+  display: grid; /* Use grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted for better responsiveness */
+  gap: 40px; /* Increased space between boxes */
+  max-width: 1100px; /* Max width of the grid */
+  margin: 0 auto; /* Center the grid */
+}
+.benefit-box {
+  background: #cde3ea; 
+  box-shadow: 0 2px 24px rgba(36,180,210,0.11); /* Box shadow */
+  border-radius: 18px; /* Rounded corners */
+  display: flex; /* Flexbox for alignment */
+  flex-direction: column; /* Column layout */
+  align-items: center; /* Center items */
+  padding: 26px 14px; /* Padding inside boxes */
+  min-height: 130px; /* Minimum height */
+  max-width: 310px; /* Max width */
+  width: 100%; /* Full width */
+  justify-self: center; /* Center in grid */
+}
+.benefit-box-icon {
+  width: 30px; /* Further reduced icon width */
+  height: 30px; /* Further reduced icon height */
+  object-fit: contain; /* Maintain aspect ratio */
+  margin-bottom: 10px; /* Space below icon */
+}
+.benefit-box-text {
+  font-size: 1.11rem; /* Text size */
+  font-weight: 600; /* Text weight */
+  color: #23262e; /* Text color */
+  text-align: center; /* Center text */
+  line-height: 1.33; /* Line height */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .benefits-box-list {
+    grid-template-columns: 1fr 1fr; /* Two columns on smaller screens */
+    gap: 22px; /* Adjust gap */
+  }
+}
+@media (max-width: 600px) {
+  .benefits-title { font-size: 1.1rem; } /* Smaller title on mobile */
+  .benefits-box-list { grid-template-columns: 1fr; } /* Single column on mobile */
+  .benefit-box { max-width: none; width: 100%; } /* Full width on mobile */
+}
+</style>
+
+
+
+<section class="service-highlight-section">
+  <div class="service-highlight-container">
+    <div class="service-highlight-content">
+      <h2 class="service-highlight-title">
+        Machine Tending Robotic<br>Automation (2-3-4)
+      </h2>
+      <p>
+        Welcome to the future of Manufacturing with Machine Tending Robotic Automation! We are here to revolutionize CNC (Computer Numerical Control), VMC (Vertical Machining Centre), and HMC (Horizontal Machining Centre) operations by harnessing the power of advanced Robotics. Our cutting-edge solutions ensure seamless, precise, and efficient machine tending, allowing businesses to optimize production, reduce downtime, and elevate their manufacturing capabilities to new heights. Step into a world of automation excellence with us!<br>
+        Step into the future of manufacturing with us!
+      </p>
+      <a href="#" class="service-highlight-btn">Get a Quote</a>
+    </div>
+    <div class="service-highlight-imagebox">
+      <img src="images/machine-tending.jpg" alt="Machine Tending Robotic Automation" />
+      <button class="service-highlight-play"><span>&#9654;</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.service-highlight-section {
+  background: #cde3ea;
+  padding: 52px 0 60px 0;
+}
+.service-highlight-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 44px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 24px;
+  flex-wrap: wrap;
+}
+.service-highlight-content {
+  flex: 1 1 410px;
+  min-width: 320px;
+  max-width: 525px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.service-highlight-title {
+  color: #ea7e23;
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin-bottom: 24px;
+  line-height: 1.13;
+  letter-spacing: .02em;
+}
+.service-highlight-content p {
+  color: #23262e;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.service-highlight-btn {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  transition: background 0.18s;
+  border: none;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-highlight-btn:hover {
+  background: #ec7d12;
+}
+.service-highlight-imagebox {
+  flex: 1 1 420px;
+  min-width: 300px;
+  max-width: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.service-highlight-imagebox img {
+  width: 100%;
+  border-radius: 13px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.09);
+  display: block;
+}
+.service-highlight-play {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #20b8ee;
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: bold;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(47,180,210,0.11);
+  cursor: pointer;
+  transition: background 0.18s;
+  outline: none;
+}
+.service-highlight-play:hover {
+  background: #1396ba;
+}
+
+feature-btn-orange {
+      background: #fa9000;
+      color: #fff;
+      padding: 15px 37px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .feature-btn-orange:hover {
+      background: #ec7d12;
+    }
+@media (max-width: 950px) {
+  .service-highlight-container { flex-direction: column; gap: 32px; }
+  .service-highlight-title { font-size: 1.55rem; }
+  .service-highlight-imagebox { max-width: 100%; }
+}
+</style>
+<section class="benefits-section">
+  <h2 class="benefits-title">Benefits</h2>
+  <div class="benefits-box-list">
+    <div class="benefit-box">
+      <img src="images/welding-machine.png" alt="Precision Welding" class="benefit-box-icon" />
+      <div class="benefit-box-text">Increased efficiency and speed</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/productivity.png" alt="Productivity" class="benefit-box-icon" />
+      <div class="benefit-box-text">Improved workplace safety</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/save-money.png" alt="Cost Saving" class="benefit-box-icon" />
+      <div class="benefit-box-text">Higher production output.</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/shield.png" alt="Safety" class="benefit-box-icon" />
+      <div class="benefit-box-text">Enhanced precision and quality.</div>
+    </div>
+    <div class="benefit-box">
+      <img src="images/quality-control.png" alt="Quality" class="benefit-box-icon" />
+      <div class="benefit-box-text">Cost savings and reduced waste</div>
+    </div>
+
+    <div class="benefit-box">
+      <img src="images/24-hours-support.png" alt="Quality" class="benefit-box-icon" />
+      <div class="benefit-box-text">24/7 Operation</div>
+    </div>
+
+    <div class="benefit-box">
+      <img src="images/quality-control.png" alt="Quality" class="benefit-box-icon" />
+      <div class="benefit-box-text">Flexibility and adaptability for changing needs</div>
+    </div>
+
+    <div class="benefit-box">
+      <img src="images/quality-control.png" alt="Quality" class="benefit-box-icon" />
+      <div class="benefit-box-text">Data-driven insights for optimization</div>
+    </div>
+
+    <div class="benefit-box">
+      <img src="images/quality-control.png" alt="Quality" class="benefit-box-icon" />
+      <div class="benefit-box-text">Competitive advantage in the market</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.benefits-section {
+  background: #c6dbe1
+  padding 60px 20px; /* Increased top and bottom padding */
+  text-align: center; /* Center text */
+}
+.benefits-title {
+  color: #f47b20; /* Title color */
+  font-size: 2.5rem; /* Increased title font size */
+  font-weight: 900; /* Title font weight */
+  margin-bottom: 40px; /* Increased space below title */
+  letter-spacing: .03em; /* Letter spacing */
+}
+.benefits-box-list {
+  display: grid; /* Use grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted for better responsiveness */
+  gap: 40px; /* Increased space between boxes */
+  max-width: 1100px; /* Max width of the grid */
+  margin: 0 auto; /* Center the grid */
+}
+.benefit-box {
+  background: #dfbbbb; 
+  box-shadow: 0 2px 24px rgba(36,180,210,0.11); /* Box shadow */
+  border-radius: 18px; /* Rounded corners */
+  display: flex; /* Flexbox for alignment */
+  flex-direction: column; /* Column layout */
+  align-items: center; /* Center items */
+  padding: 26px 14px; /* Padding inside boxes */
+  min-height: 130px; /* Minimum height */
+  max-width: 310px; /* Max width */
+  width: 100%; /* Full width */
+  justify-self: center; /* Center in grid */
+}
+.benefit-box-icon {
+  width: 30px; /* Further reduced icon width */
+  height: 30px; /* Further reduced icon height */
+  object-fit: contain; /* Maintain aspect ratio */
+  margin-bottom: 10px; /* Space below icon */
+}
+.benefit-box-text {
+  font-size: 1.11rem; /* Text size */
+  font-weight: 600; /* Text weight */
+  color: #23262e; /* Text color */
+  text-align: center; /* Center text */
+  line-height: 1.33; /* Line height */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .benefits-box-list {
+    grid-template-columns: 1fr 1fr; /* Two columns on smaller screens */
+    gap: 22px; /* Adjust gap */
+  }
+}
+@media (max-width: 600px) {
+  .benefits-title { font-size: 1.1rem; } /* Smaller title on mobile */
+  .benefits-box-list { grid-template-columns: 1fr; } /* Single column on mobile */
+  .benefit-box { max-width: none; width: 100%; } /* Full width on mobile */
+}
+</style>
+
+<section class="service-row-bg spray-painting-bg">
+  <div class="service-row-container">
+    <div class="service-content-col">
+      <h2 class="service-title">
+        Spray Painting Robotic<br>Automation
+      </h2>
+      <p class="service-desc">
+        Welcome to the Future of Spray-Painting Robotic Automation! We specialize in advanced robotic solutions that revolutionize Spray Painting Processes across various industries. Our cutting-edge technology ensures precise, uniform, and efficient paint application, elevating the quality of finished products while streamlining production. From Automotive and Aerospace to Furniture and Electronics, our Robotic Automation finds applications in diverse industries, delivering flawless and consistent results.<br>
+        Step into the future of spray painting with us!
+      </p>
+      <a href="#" class="service-btn-orange">Get a Quote</a>
+    </div>
+    <div class="service-img-col">
+      <div class="service-img-box">
+        <img src="images/car-painting (1).jpg" alt="Spray Painting Robotic Automation">
+        <button class="service-play-btn"><span>&#9654;</span></button>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section class="spray-painting-bg bg-circular-watermark">
+  <!-- ...your content... -->
+</section>
+
+
+<style>
+.spray-painting-bg {
+  background: #f2b9d9;
+  padding: 52px 0 60px 0;
+}
+.service-row-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; 
+  justify-content: center;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.service-content-col {
+  flex: 1 1 470px;
+  min-width: 300px;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.service-title {
+  color: #f47b20;
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 24px;
+  line-height: 1.14;
+  letter-spacing: .02em;
+}
+.service-desc {
+  color: #23262e;
+  font-size: 1.13rem;
+  font-weight: 500;
+  line-height: 1.63;
+  margin-bottom: 35px;
+}
+.service-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-btn-orange:hover {
+  background: #d27800;
+}
+.service-img-col {
+  flex: 0 0 auto;        /* don't let it stretch */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-img-box {
+  position: relative;
+  width: 120px;           /* set to smaller width */
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.service-img-box img {
+  width: 100%;            /* fills the box */
+  height: auto;
+  border-radius: 13px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.09);
+  display: block;
+}
+
+
+.service-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-btn-orange:hover {
+  background: #d27800;
+}
+@media (max-width: 950px) {
+  .service-row-container { flex-direction: column; gap: 32px; }
+  .service-title { font-size: 1.45rem; }
+  .service-img-col, .service-content-col { max-width: 100%; }
+  .service-img-box, .service-img-box img { max-width: 100%; }
+}
+.your-section-class {
+  background-color: #d8d3fd; /* Your section color */
+  background-image: url('images/pattern-n1.png'); /* Use your actual image path */
+  background-repeat: no-repeat;
+  background-position: left 40px top 80px; /* Adjust position as needed */
+  background-size: 380px;                  /* Adjust size as needed */
+}
+
+</style>
+
+<section class="benefits-section">
+  <h2 class="benefits-title">Key Benefits</h2>
+
+  <div class="benefits-box-list">
+    <!-- Box 1 -->
+    <div class="benefit-box">
+      <img src="images/car.png" alt="High Quality" class="benefit-box-icon">
+      <p class="benefit-box-text">Consistent coating quality</p>
+    </div>
+
+    <!-- Box 2 -->
+    <div class="benefit-box">
+      <img src="images/car-painting.png" alt="Efficiency" class="benefit-box-icon">
+      <p class="benefit-box-text">Improved paint application</p>
+    </div>
+
+    <!-- Box 3 -->
+    <div class="benefit-box">
+      <img src="images/productivity (1).png" alt="Safety" class="benefit-box-icon">
+      <p class="benefit-box-text">increased production efficiency</p>
+    </div>
+
+    <!-- Box 4 -->
+    <div class="benefit-box">
+      <img src="images/helmet.png" alt="Cost Saving" class="benefit-box-icon">
+      <p class="benefit-box-text">Enhanced worker safety</p>
+    </div>
+
+    <!-- Box 5 -->
+    <div class="benefit-box">
+      <img src="images/lowest-price.png" alt="Consistency" class="benefit-box-icon">
+      <p class="benefit-box-text">Cost-Effective painting process</p>
+    </div>
+
+    <!-- Box 6 -->
+    <div class="benefit-box">
+      <img src="images/save-the-world.png" alt="Consistency" class="benefit-box-icon">
+      <p class="benefit-box-text">Environmentally friendly practices</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.benefits-section {
+  background: #f2b9d9; 
+  padding: 60px 20px; /* Increased top and bottom padding */
+  text-align: center; /* Center text */
+}
+.benefits-title {
+  color: #f47b20; /* Title color */
+  font-size: 2.5rem; /* Increased title font size */
+  font-weight: 900; /* Title font weight */
+  margin-bottom: 40px; /* Increased space below title */
+  letter-spacing: .03em; /* Letter spacing */
+}
+.benefits-box-list {
+  display: grid; /* Use grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted for better responsiveness */
+  gap: 40px; /* Increased space between boxes */
+  max-width: 1100px; /* Max width of the grid */
+  margin: 0 auto; /* Center the grid */
+}
+.benefit-box {
+  background: #f9f9f9; 
+  box-shadow: 0 2px 24px rgba(36,180,210,0.11); /* Box shadow */
+  border-radius: 18px; /* Rounded corners */
+  display: flex; /* Flexbox for alignment */
+  flex-direction: column; /* Column layout */
+  align-items: center; /* Center items */
+  padding: 26px 14px; /* Padding inside boxes */
+  min-height: 130px; /* Minimum height */
+  max-width: 310px; /* Max width */
+  width: 100%; /* Full width */
+  justify-self: center; /* Center in grid */
+}
+.benefit-box-icon {
+  width: 30px; /* Further reduced icon width */
+  height: 30px; /* Further reduced icon height */
+  object-fit: contain; /* Maintain aspect ratio */
+  margin-bottom: 10px; /* Space below icon */
+}
+.benefit-box-text {
+  font-size: 1.11rem; /* Text size */
+  font-weight: 600; /* Text weight */
+  color: #23262e; /* Text color */
+  text-align: center; /* Center text */
+  line-height: 1.33; /* Line height */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .benefits-box-list {
+    grid-template-columns: 1fr 1fr; /* Two columns on smaller screens */
+    gap: 22px; /* Adjust gap */
+  }
+}
+@media (max-width: 600px) {
+  .benefits-title { font-size: 1.1rem; } /* Smaller title on mobile */
+  .benefits-box-list { grid-template-columns: 1fr; } /* Single column on mobile */
+  .benefit-box { max-width: none; width: 100%; } /* Full width on mobile */
+}
+</style>
+
+
+<section class="assembly-section">
+  <div class="assembly-row">
+    <div class="assembly-img-col">
+      <div class="assembly-img-box">
+        <img src="images/assembly-line.jpg" alt="Assembly Line Robotic Automation">
+        <button class="assembly-play-btn"><span>&#9654;</span></button>
+      </div>
+    </div>
+    <div class="assembly-content-col">
+      <h2 class="assembly-title">Assembly Line Robotic<br>Automation</h2>
+      <p class="assembly-desc">
+        Welcome to the future of Assembly Line Robotic Automation! We specialize in cutting-edge Robotic Solutions that optimize Assembly Line Processes across various industries. Our advanced technology ensures efficient, precise, and streamlined assembly operations, revolutionizing production capabilities. From automotive and electronics to pharmaceuticals and consumer goods, our Robotic Automation finds applications in diverse industries, delivering unmatched speed, accuracy, and reliability.<br>
+        Step into the future of assembly line efficiency with us!
+      </p>
+      <a href="#" class="assembly-btn-orange">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.assembly-section {
+  background: #fdd1d1;
+  padding: 55px 0 54px 0;
+  position: relative;
+  min-height: 400px;
+  /* Optional: add watermark graphic here as background if needed */
+  background-image: url('images/pattern-n1\ \(1\).png');
+  background-repeat: no-repeat;
+  background-position: left 10px bottom 10px;
+  background-size: 270px;
+}
+.assembly-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 54px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.assembly-img-col {
+  flex: 1 1 450px;
+  max-width: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.assembly-img-box {
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+  min-width: 280px;
+  max-width: 480px;
+}
+.assembly-img-box img {
+  width: 100%;
+  border-radius: 13px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.10);
+  display: block;
+}
+.assembly-play-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #20b8ee;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 18px rgba(47,180,210,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s;
+}
+.assembly-play-btn:hover {
+  background: #0a8dbf;
+}
+.assembly-content-col {
+  flex: 1 1 480px;
+  min-width: 320px;
+  max-width: 570px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: none;
+}
+.assembly-title {
+  color: #f47b20;
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  letter-spacing: .01em;
+  line-height: 1.14;
+}
+.assembly-desc {
+  color: #23262e;
+  font-size: 1.09rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.assembly-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+}
+.assembly-btn-orange:hover {
+  background: #ec7d12;
+}
+
+.service-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-btn-orange:hover {
+  background: #d27800;
+}
+@media (max-width: 1000px) {
+  .assembly-row { flex-direction: column; gap: 30px; }
+  .assembly-title { font-size: 1.55rem; }
+  .assembly-img-col, .assembly-content-col { max-width: 100%; }
+}
+</style>
+<section class="benefits-section">
+  <h2 class="benefits-heading">Benefits</h2>
+  <div class="benefits-grid">
+    
+    <div class="benefit-card">
+      <img src="images/accurate.png" alt="Precision Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Precision and Consistency</h3>
+        <p class="benefit-desc">
+          Achieve flawless adhesive application with robotic precision, ensuring consistent glue placement and reducing material wastage.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/statistics (1).png" alt="Efficiency Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Increased Efficiency</h3>
+        <p class="benefit-desc">
+          Robots work tirelessly, minimizing downtime and significantly speeding up glue dispensing processes, ultimately boosting production rates.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/pattern.png" alt="Patterns Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Customizable Patterns</h3>
+        <p class="benefit-desc">
+          Tailor glue application patterns to your specific needs, whether it's intricate designs, complex shapes, or uniform coatings, all effortlessly accomplished by our robotic solution.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/failure.png" alt="Error Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Reduced Human Error</h3>
+        <p class="benefit-desc">
+          Eliminate the risk of human error associated with manual glue dispensing, resulting in higher product quality and reliability.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+/* Section */
+.benefits-section {
+  background: #fdd1d1;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.benefits-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f47b20; /* orange */
+  margin-bottom: 40px;
+}
+
+/* Grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Cards */
+.benefit-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid #ececec;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Icon */
+.benefit-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  filter: invert(48%) sepia(81%) saturate(2500%) hue-rotate(10deg) brightness(102%) contrast(101%);
+}
+
+/* Content */
+.benefit-content {
+  flex: 1;
+}
+
+.benefit-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.benefit-desc {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+
+
+
+<section class="glue-section-bg">
+  <div class="glue-row">
+    <div class="glue-img-col">
+      <div class="glue-img-box">
+        <img src="images/glue dispensing robot.jpg" alt="Glue Dispensing Robotic Automation">
+        <button class="glue-play-btn"><span>&#9654;</span></button>
+      </div>
+    </div>
+    <div class="glue-content-col">
+      <h2 class="glue-title">Glue Dispensing Robotic<br>Automation</h2>
+      <h3 class="glue-subheadline">
+        Revolutionize Your Production with Glue Dispensing Robotic Automation
+      </h3>
+      <p class="glue-desc">
+        Discover the future of precision and efficiency with our Glue Dispensing Robotic Automation Solution. Our advanced technology streamlines adhesive application processes, ensuring accurate and consistent glue dispensing for a variety of industries. Say goodbye to manual methods and hello to a new era of innovation-driven production.
+      </p>
+      <a href="#" class="glue-btn-orange">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.glue-section-bg {
+  background: #cffee3;
+  padding: 52px 0 60px 0;
+  position: relative;
+  min-height: 400px;
+  background-image: url('images/circular-bg.png'); /* optional watermark, adjust/remove if not needed */
+  background-repeat: no-repeat;
+  background-position: left 10px bottom 18px;
+  background-size: 270px;
+}
+.glue-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 54px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.glue-img-col {
+  flex: 1 1 440px;
+  max-width: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.glue-img-box {
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+  min-width: 280px;
+  max-width: 480px;
+}
+.glue-img-box img {
+  width: 100%;
+  border-radius: 13px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.10);
+  display: block;
+}
+.glue-play-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #20b8ee;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 18px rgba(47,180,210,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s;
+}
+.glue-play-btn:hover {
+  background: #0a8dbf;
+}
+.glue-content-col {
+  flex: 1 1 480px;
+  min-width: 320px;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: none;
+}
+.glue-title {
+  color: #f47b20;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  letter-spacing: .01em;
+  line-height: 1.11;
+}
+.glue-subheadline {
+  color: #333;
+  font-size: 1.08rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.glue-desc {
+  color: #23262e;
+  font-size: 1.09rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.glue-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 14px 36px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+}
+.glue-btn-orange:hover {
+  background: #ec7d12;
+}
+
+.service-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-btn-orange:hover {
+  background: #d27800;
+}
+
+@media (max-width: 1000px) {
+  .glue-row { flex-direction: column; gap: 30px; }
+  .glue-title { font-size: 1.48rem; }
+  .glue-img-col, .glue-content-col { max-width: 100%; }
+}
+</style>
+
+
+
+<section class="benefits-section">
+  <h2 class="benefits-heading">Benefits</h2>
+  <div class="benefits-grid">
+    
+    <div class="benefit-card">
+      <img src="images/accurate.png" alt="Precision Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Precision and Consistency</h3>
+        <p class="benefit-desc">
+          Achieve flawless adhesive application with robotic precision, ensuring consistent glue placement and reducing material wastage.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/competitive.png" alt="Efficiency Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Increased Efficiency</h3>
+        <p class="benefit-desc">
+          Robots work tirelessly, minimizing downtime and significantly speeding up glue dispensing processes, ultimately boosting production rates.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/pattern.png" alt="Patterns Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Customizable Patterns</h3>
+        <p class="benefit-desc">
+          Tailor glue application patterns to your specific needs, whether it's intricate designs, complex shapes, or uniform coatings, all effortlessly accomplished by our robotic solution.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/failure.png" alt="Error Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Reduced Human Error</h3>
+        <p class="benefit-desc">
+          Eliminate the risk of human error associated with manual glue dispensing, resulting in higher product quality and reliability.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/lowest-price (1).png" alt="Error Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Cost savings</h3>
+        <p class="benefit-desc">
+          Optimize adhesive usage and production time, leading to reduced operational costs and enhanced overall profitability.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="images/feedback.png" alt="Error Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Versatlity Across Industries>
+        <p class="benefit-desc">
+          Our solution finds applications in diverse industries such as automotive, electronics, packaging, textiles, and more, catering to various adhesive application needs.
+        </p>
+      </div>
+    </div>
+
+      <div class="benefit-card">
+      <img src="images/scalable.png" alt="Error Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Scalability and Adaptability</h3>
+        <p class="benefit-desc">
+          Whether you're a small manufacturer or an industrial giant, our solution seamlessly adapts to your production scale, ensuring flexibility and scalability.
+        </p>
+       </div>
+    </div>
+
+
+    <div class="benefit-card">
+      <img src="images/helmet (1).png" alt="Error Icon" class="benefit-icon">
+      <div class="benefit-content">
+        <h3 class="benefit-title">Enhanced Workplace safety</h3>
+        <p class="benefit-desc">
+          By automating potentially hazardous glue dispensing tasks, we prioritize worker safety, promoting a secure and protected work environment.
+        </p>
+       </div>
+    </div>
+
+
+
+    
+  </div>
+</section>
+
+
+<style>
+/* Section */
+.benefits-section {
+  background: #cffee3; /* light green */
+  color: #f47b20; /* orange */
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.benefits-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f47b20; /* orange */
+  margin-bottom: 40px;
+}
+
+/* Grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Cards */
+.benefit-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid #ececec;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Icon */
+.benefit-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  filter: invert(48%) sepia(81%) saturate(2500%) hue-rotate(10deg) brightness(102%) contrast(101%);
+}
+
+/* Content */
+.benefit-content {
+  flex: 1;
+}
+
+.benefit-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.benefit-desc {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+
+<section class="industries-provide-section">
+  <div class="industries-provide-header">
+    <span class="industries-provide-subheading">GALEXON</span>
+    <h2>Industries We Serve</h2>
+  </div>
+  <div class="industries-provide-grid">
+    <div class="icon-box">
+      <img src="images/welding-machine.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Automotive Manufacturing</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/plug.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Electronics Assembly</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/label.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Packaging and Labeling</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/textile.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Textile and Apparel</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/launch (1).png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Aerospace and Aviation</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/consumer.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Consumer Goods</div>
+    </div>
+   <div class="icon-box">
+      <img src="images/defribillator.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Medical Devices</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/3d-printer.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">Furniture Production</div>
+    </div>
+    <div class="icon-box">
+      <img src="images/application-1.png" class="industry-provide-icon" alt="">
+      <div class="industry-provide-name">And many more</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.industries-provide-section {
+  background: #d6ffe6;
+  padding: 70px 0 60px 0;
+}
+.industries-provide-header {
+  margin-bottom: 36px;
+  text-align: center;
+}
+.industries-provide-subheading {
+  color: #f47b20;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 8px;
+}
+.industries-provide-section h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #192625;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.industries-provide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+.industry-provide-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(100, 200, 100, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 15px;
+  transition: box-shadow 0.15s, transform 0.13s;
+}
+.industry-provide-card:hover {
+  box-shadow: 0 10px 22px rgba(76,209,134,0.15);
+  transform: translateY(-4px);
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px auto;
+  box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+}
+
+.icon-box img,
+.industry-provide-icon {
+  width: 14px !important;
+  height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  filter: invert(56%) sepia(71%) saturate(6000%) hue-rotate(13deg) brightness(105%) contrast(102%);
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.industry-provide-icon {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin-bottom: 13px;
+  filter: invert(56%) sepia(71%) saturate(6000%) hue-rotate(13deg) brightness(105%) contrast(102%);
+  object-fit: contain;
+  display: block;
+}
+
+.industry-provide-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #232323;
+  text-align: center;
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .industries-provide-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 8px;}
+  .industries-provide-section h2 { font-size: 1.22rem; }
+}
+@media (max-width: 600px) {
+  .industries-provide-grid { grid-template-columns: 1fr;}
+  .industries-provide-card { min-width: unset; }
+  .industries-provide-section h2 { font-size: .97rem;}
+}
+</style>
+
+
+<section class="vision-cobots-section">
+  <div class="vision-cobots-row">
+    <div class="vision-cobots-img-col">
+      <div class="vision-cobots-img-box">
+        <img src="images/vision (1).jpg" alt="Vision Cobots for Inspection">
+        <button class="vision-cobots-play-btn"><span>&#9654;</span></button>
+      </div>
+    </div>
+    <div class="vision-cobots-content-col">
+      <h2 class="vision-cobots-title">
+        Machine Vision Cobots for Inspection, Bar Code Scanning, Pick and Place and etc...
+      </h2>
+      <p class="vision-cobots-desc">
+        Discover the seamless fusion of machine vision and collaborative robots (Cobots) that is redefining automation across diverse industries. Our Machine Vision Cobots offer unparalleled precision and efficiency in a range of tasks, revolutionizing inspection, bar code scanning, pick and place operations, and more.
+      </p>
+      <a href="#" class="vision-cobots-btn-orange">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.vision-cobots-section {
+  background: #cffff0;
+  padding: 55px 0 60px 0;
+  position: relative;
+}
+.vision-cobots-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 54px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.vision-cobots-img-col {
+  flex: 1 1 540px;
+  max-width: 650px;      /* increase this value for a larger image column */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vision-cobots-img-box {
+  width: 100%;
+  max-width: 580px;      /* increase this for bigger images */
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+}
+.vision-cobots-img-box img {
+  width: 100%;
+  height: auto;          /* keep proportions */
+  border-radius: 13px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.10);
+  display: block;
+}
+.vision-cobots-play-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #20b8ee;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 18px rgba(47,180,210,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s;
+}
+.vision-cobots-play-btn:hover {
+  background: #0a8dbf;
+}
+.vision-cobots-content-col {
+  flex: 1 1 520px;
+  min-width: 320px;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: none;
+}
+.vision-cobots-title {
+  color: #fa7d2b;
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.16;
+  letter-spacing: .01em;
+}
+.vision-cobots-desc {
+  color: #28494b;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.61;
+  margin-bottom: 34px;
+}
+.vision-cobots-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 14px 36px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+}
+.vision-cobots-btn-orange:hover {
+  background: #ec7d12;
+}
+
+.service-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-btn-orange:hover {
+  background: #d27800;
+}
+@media (max-width: 1000px) {
+  .vision-cobots-row { flex-direction: column; gap: 32px; }
+  .vision-cobots-title { font-size: 1.25rem; }
+  .vision-cobots-img-col, .vision-cobots-content-col { max-width: 100%; }
+}
+</style>
+
+
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon-bg">
+        <img src="images/recycle.png" alt="Inspection Icon" class="feature-icon" />
+      </div>
+      <h3 class="feature-title">Inspection Reinvented</h3>
+      <p class="feature-desc">
+        Experience a new era of quality control with Machine Vision Cobots. These robotic systems use advanced imaging technology to conduct intricate inspections, ensuring products meet the highest standards. From identifying defects to verifying intricate details, our Cobots streamline the inspection process while maintaining uncompromised accuracy.
+      </p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-bg">
+        <img src="images/barcode.png" alt="Bar Code Icon" class="feature-icon" />
+      </div>
+      <h3 class="feature-title">Bar Code Scanning Excellence</h3>
+      <p class="feature-desc">
+        Elevate your supply chain operations with Machine Vision Cobots specialized in bar code scanning. Seamlessly integrating high-speed scanning capabilities, these Cobots ensure accurate data capture, enabling seamless inventory management and traceability throughout your operations.
+      </p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-bg">
+        <img src="images/zone-picking.png" alt="Pick and Place Icon" class="feature-icon" />
+      </div>
+      <h3 class="feature-title">Efficient Pick and Place</h3>
+      <p class="feature-desc">
+        Effortlessly optimize material handling with our Machine Vision Cobots designed for pick and place tasks. These robots employ sophisticated vision systems to identify, pick up, and accurately place items, enhancing production line efficiency and reducing operational cycle times.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+.features-section {
+  background-color: #cffff0;
+  border-radius: 14px;
+  padding: 60px 0 60px 0;
+
+  padding: 54px 0 60px 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 10px rgba(67, 170, 104, 0.07);
+  padding: 48px 40px 38px 40px;
+  border-right: 1px solid #ecf8f4;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  box-sizing: border-box;
+}
+
+.feature-card:last-child {
+  border-right: none;
+}
+.feature-icon,
+.vision-cobot-feature-icon {
+  width: 22px;
+  height: 22px;
+  filter: invert(60%) sepia(58%) saturate(2800%) hue-rotate(13deg) brightness(102%) contrast(103%);
+  object-fit: contain;
+  display: block;
+}
+.feature-icon-bg,
+.vision-cobot-feature-icon-bg {
+  width: 10px;
+  height: 36px;
+  padding: 6px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.feature-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #222336;
+  margin: 0 0 13px 0;
+  text-align: left;
+}
+
+.feature-desc {
+  font-size: 1.05rem;
+  color: #2a3458;
+  line-height: 1.54;
+  margin: 0;
+  text-align: left;
+}
+
+@media (max-width: 1100px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .feature-card {
+    border-right: none;
+    border-bottom: 1px solid #ecf8f4;
+    min-height: unset;
+  }
+  .feature-card:last-child {
+    border-bottom: none;
+  }
+}
+</style>
+
+
+<section class="advantages-section">
+  <h2 class="advantages-heading">Advantages</h2>
+  <div class="advantages-grid">
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/accuracy.png" alt="Precision Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Precision Redefined</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          Machine Vision Cobots offer unmatched precision, ensuring consistent and reliable performance in tasks requiring intricate detail.
+        </p>
+      </div>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/quality-control.png" alt="Quality Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Enhanced Quality</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          By minimizing errors and variations, these Cobots elevate the overall product quality, contributing to increased customer satisfaction.
+        </p>
+      </div>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/competitive-1.png" alt="Collab Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Seamless Collaboration</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          Designed for safe interaction with human operators, Machine Vision Cobots facilitate harmonious collaboration, enhancing workplace efficiency.
+        </p>
+      </div>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/feedback.png" alt="Flexibility Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Adaptive Flexibility</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          Easily programmable and adaptable, these Cobots can swiftly switch between different tasks, providing versatility and intricate control.
+        </p>
+      </div>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/lowest-price (1).png" alt="Cost Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Cost-Effective</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          The integration of Machine Vision Cobots leads to reduced labor costs and operational expenses, ensuring a swift return on investment.
+        </p>
+      </div>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/launch.png" alt="Output Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Increased Output</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          Machine Vision Cobots offer unmatched precision, ensuring consistent and reliable performance in tasks requiring intricate detail.
+        </p>
+      </div>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-left">
+        <div class="advantage-icon-bg">
+          <img src="images/consumer.png" alt="Collab Icon" class="advantage-icon" />
+        </div>
+      </div>
+      <div class="advantage-right">
+        <h3 class="advantage-title">Fast Implementation</h3>
+        <div class="advantage-underline"></div>
+        <p class="advantage-desc">
+          Machine Vision Cobots are designed for quick integration into existing workflows, minimizing downtime and maximizing productivity.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.advantages-section {
+  background: #cfffcb;
+  padding: 56px 0 42px 0;
+  text-align: center;
+}
+.advantages-heading {
+  color: #fa9736;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 22px;
+  letter-spacing: .01em;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.advantage-card {
+  display: flex;
+  align-items: flex-start;
+  background: none;
+  padding: 14px 28px 14px 0;
+  gap: 18px;
+}
+
+.advantage-left {
+  flex: none;
+}
+
+.advantage-right {
+  text-align: left;
+}
+
+/* Icon Circle */
+.advantage-icon-bg {
+  background: #fa9736;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advantage-icon {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+  object-fit: contain;
+  display: block;
+}
+
+/* Title, underline, description */
+.advantage-title {
+  font-size: 1.31rem;
+  font-weight: 800;
+  color: #23262e;
+  margin: 0 0 4px 0;
+}
+.advantage-underline {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fa9736;
+  margin-bottom: 13px;
+  margin-top: -2px;
+}
+.advantage-desc {
+  font-size: 1.05rem;
+  color: #23262e;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 290px;
+}
+
+/* Responsive */
+@media (max-width: 1150px) {
+  .advantages-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 770px) {
+  .advantages-grid { grid-template-columns: 1fr; }
+  .advantages-heading { font-size: 2rem; }
+  .advantage-desc { max-width: none; }
+  .advantage-card { padding: 12px 6vw; }
+}
+</style>
+
+
+
+<section class="vision-hero-section">
+  <div class="vision-hero-grid">
+    <div class="vision-hero-text">
+      <p>
+        Experience the future of automation with our Machine Vision Cobots.<br>
+        These innovative solutions are poised to reshape inspection, bar code scanning, pick and place, and numerous other operations, driving efficiency, precision, and competitiveness in your industry. Contact us today to embark on a transformative automation journey.
+      </p>
+    </div>
+    <div class="vision-hero-image">
+      <img src="images/vision-22-1.png" alt="Collaborative Robot Arm" />
+    </div>
+  </div>
+</section>
+
+<style>
+.vision-hero-section {
+  background: #cbffd2;
+  padding: 70px 0 50px 0;
+}
+.vision-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  gap: 18px;
+  min-height: 420px;
+}
+.vision-hero-text {
+  padding-left: 50px;
+  color: #22272e;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  text-align: left;
+}
+.vision-hero-image img {
+  width: 95%;
+  max-width: 550px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: none;
+}
+@media (max-width: 1000px) {
+  .vision-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    text-align: center;
+  }
+  .vision-hero-text {
+    padding: 0 8vw;
+    font-size: 1.09rem;
+  }
+  .vision-hero-image img {
+    width: 78vw;
+    max-width: 420px;
+    margin: 25px auto 0 auto;
+  }
+}
+</style>
+
+
+
+<section class="plc-programming-section">
+  <div class="plc-programming-grid">
+    <div class="plc-programming-image-col">
+      <div class="plc-programming-image-box">
+        <img src="images/csm_programmierung-3_7a6ff0efa5.jpg" alt="Industrial Robot Teach Pendant">
+        <button class="plc-play-btn"><span>&#9654;</span></button>
+      </div>
+    </div>
+    <div class="plc-programming-content">
+      <h2 class="plc-programming-title">Industrial Robot and PLC Programming</h2>
+      <h4 class="plc-programming-subtitle">Comprehensive Automation Support: Enhancing Your Industrial Efficiency</h4>
+      <p class="plc-programming-desc">
+        We offer more than just complete automation solutions – we provide comprehensive support tailored to meet your specific needs. Our expertise extends beyond our solutions, encompassing a wide range of industrial robots from manufacturers such as Yaskawa, Fanuc, TM Robot, Kuka, and even Chinese Robots. Our dedicated team is here to ensure your automation endeavours are seamless and productive.
+      </p>
+      <a href="#" class="plc-programming-quote-btn">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.plc-programming-section {
+  background: #f9d5fa;
+  padding: 54px 0 50px 0;
+}
+.plc-programming-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  gap: 38px;
+}
+.plc-programming-image-col {
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plc-programming-image-box {
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+  min-width: 280px;
+  max-width: 470px;
+}
+.plc-programming-image-box img {
+  width: 100%;
+  border-radius: 13px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.09);
+  display: block;
+}
+.plc-play-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #20b8ee;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 18px rgba(47,180,210,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s;
+}
+.plc-play-btn:hover {
+  background: #0a8dbf;
+}
+.plc-programming-content {
+  display: flex;
+  flex-direction: column;
+  padding-right: 34px;
+}
+.plc-programming-title {
+  color: #fa7d2b;
+  font-size: 2.7rem;
+  font-weight: 900;
+  margin: 0 0 16px 0;
+  line-height: 1.1;
+  text-align: left;
+}
+.plc-programming-subtitle {
+  color: #5d6072;
+  font-size: 1.14rem;
+  font-weight: 700;
+  margin: 0 0 18px 0;
+  text-align: left;
+  letter-spacing: 0.01em;
+}
+.plc-programming-desc {
+  color: #494a4a;
+  font-size: 1.07rem;
+  font-weight: 500;
+  line-height: 1.63;
+  margin-bottom: 32px;
+  text-align: left;
+}
+.plc-programming-quote-btn {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 15px 40px;
+  font-weight: 700;
+  font-size: 1.09rem;
+  text-decoration: none;
+  border: none;
+  transition: background 0.17s;
+  display: inline-block;
+  margin-top: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.10);
+  text-align: center;
+}
+.plc-programming-quote-btn:hover {
+  background: #ec7d12;
+}
+
+.service-btn-orange {
+  background: #fa9000;
+  color: #fff !important;
+  border-radius: 11px;
+  padding: 16px 38px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 12px rgba(36,180,210,0.11);
+  text-decoration: none;
+  border: none;
+  transition: background 0.18s;
+  display: inline-block;
+  margin-top: 6px;
+  cursor: pointer;
+}
+.service-btn-orange:hover {
+  background: #d27800;
+}
+@media (max-width: 980px) {
+  .plc-programming-grid { grid-template-columns: 1fr; gap: 28px; }
+  .plc-programming-title { font-size: 1.6rem; }
+  .plc-programming-content { padding-right: 0; }
+  .plc-programming-image-box img { max-width: 95vw; margin: 0 auto;}
+}
+</style>
+
+
+
+<section class="robotic-programming-expertise-section">
+  <div class="robotic-programming-grid">
+    <div class="robotic-programming-card">
+      <div class="robotic-programming-icon-bg">
+        <img src="images/robotic.png" alt="Robotic Programming" class="robotic-programming-icon" />
+      </div>
+      <h3 class="robotic-programming-title">Robotic Programming Expertise</h3>
+      <p class="robotic-programming-desc">
+        Our proficiency goes beyond designing and deploying robotic systems. We specialize in programming and optimizing existing industrial robots, regardless of the manufacturer. Whether it's fine-tuning, reconfiguration, or custom programming, we empower your robots to perform with enhanced precision and efficiency.
+      </p>
+    </div>
+    <div class="robotic-programming-card">
+      <div class="robotic-programming-icon-bg">
+        <img src="images/optimization.png" alt="Fixture Icon" class="robotic-programming-icon" />
+      </div>
+      <h3 class="robotic-programming-title">Fixture Development for Productivity</h3>
+      <p class="robotic-programming-desc">
+        We understand the significance of fixtures in manufacturing. Our team excels in developing and refining existing fixtures to maximize productivity. By leveraging our expertise, we can transform your production line to ensure optimal product positioning, accuracy, and throughput.
+      </p>
+    </div>
+    <div class="robotic-programming-card">
+      <div class="robotic-programming-icon-bg">
+        <img src="images/plc.png" alt="PLC Icon" class="robotic-programming-icon" />
+      </div>
+      <h3 class="robotic-programming-title">PLC Programming Support</h3>
+      <p class="robotic-programming-desc">
+        In addition to robotic automation, we offer proficient support in Programmable Logic Controller (PLC) programming. Our experts can assist you in designing, programming, and troubleshooting PLC systems to seamlessly integrate with your robotic automation setup.
+      </p>
+    </div>
+    <div class="robotic-programming-card">
+      <div class="robotic-programming-icon-bg">
+        <img src="images/configuration.png" alt="Industry Diversity Icon" class="robotic-programming-icon" />
+      </div>
+      <h3 class="robotic-programming-title">Adapting to Industry Diversity</h3>
+      <p class="robotic-programming-desc">
+        Our versatile support caters to diverse industries, accommodating the unique requirements of each sector. Whether it's automotive, electronics, textiles, or other industries, we tailor our services to optimize automation, efficiency, and output for your specific needs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+.robotic-programming-expertise-section {
+  background: #f9d5fa;
+  padding: 50px 0 56px 0;
+}
+.robotic-programming-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 0;
+  max-width: 1190px;
+  margin: 0 auto;
+}
+.robotic-programming-card {
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding: 0 36px 0 0;
+}
+.robotic-programming-icon-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;    /* smaller circular shape */
+  height: 40px;
+  background: #fff;
+  border-radius: 22% / 32%;
+  box-shadow: 0 2px 7px rgba(247,151,54,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+  z-index: 1;
+}
+
+.robotic-programming-icon {
+  width: 22px;    /* smaller icon */
+  height: 22px;
+  filter: invert(53%) sepia(96%) saturate(1755%) hue-rotate(335deg) brightness(109%) contrast(104%);
+  object-fit: contain;
+  display: block;
+}
+
+.robotic-programming-title {
+  font-size: 1.27rem;
+  font-weight: 800;
+  color: #232336;
+  margin: 0 0 10px 70px;
+  margin-left: 44px;
+  
+  padding-top: 10px;
+  text-align: left;
+}
+.robotic-programming-desc {
+  font-size: 1.04rem;
+  color: #454647;
+  line-height: 1.55;
+  margin: 0 0 0 70px;
+  margin-left: 44px;
+  text-align: left;
+}
+@media (max-width: 780px) {
+  .robotic-programming-grid { grid-template-columns: 1fr; }
+  .robotic-programming-card { padding: 0 4vw 0 0; }
+  .robotic-programming-title, .robotic-programming-desc { margin-left: 78px; }
+}
+</style>
+
+
+
+<section class="benefits-section">
+  <h2 class="benefits-heading">Benefits</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <img src="images/diagram.png" class="benefit-icon" alt="Expertise">
+      <div>
+        <h3 class="benefit-title">Multifaceted Expertise</h3>
+        <p class="benefit-desc">
+          Benefit from a team well-versed in various industrial robots and PLC systems, ensuring comprehensive solutions under one roof.
+        </p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <img src="images/productivity (1).png" class="benefit-icon" alt="Performance">
+      <div>
+        <h3 class="benefit-title">Enhanced Performance</h3>
+        <p class="benefit-desc">
+          Leverage our programming and optimization skills to unlock the full potential of your existing robots, maximizing their efficiency.
+        </p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <img src="images/competitive-1 (1).png" class="benefit-icon" alt="Productivity">
+      <div>
+        <h3 class="benefit-title">Productivity Amplification</h3>
+        <p class="benefit-desc">
+          Through fixture development and optimization, we fine-tune your processes to boost productivity, ultimately driving your business growth.
+        </p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <img src="images/integration.png" class="benefit-icon" alt="Integration">
+      <div>
+        <h3 class="benefit-title">Seamless Integration</h3>
+        <p class="benefit-desc">
+          Our support ensures smooth PLC programming integration, enhancing the synchronization of your automated systems.
+        </p>
+      </div>
+    </div>
+    <div class="benefit-card">
+      <img src="images/optimization-1.png" class="benefit-icon" alt="Integration">
+      <div>
+        <h3 class="benefit-title">Single-Source Convenience</h3>
+        <p class="benefit-desc">
+          Experience the convenience of comprehensive support, eliminating the need to coordinate with multiple providers for different automation aspects.
+        </p>
+      </div>
+  </div>
+</section>
+
+<style>
+.benefits-section {
+  background: #f9d5fa;
+  padding: 62px 0 56px 0;
+  text-align: center;
+}
+.benefits-heading {
+  color: #fa9736;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 25px;
+  letter-spacing: .01em;
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 34px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.benefit-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(247,151,54,0.08);
+  padding: 36px 34px 33px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+}
+.benefit-icon {
+  width: 38px;
+  height: 38px;
+  margin-top: 9px;
+  margin-right: 0;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  filter: invert(53%) sepia(96%) saturate(1755%) hue-rotate(335deg) brightness(109%) contrast(104%);
+  object-fit: contain;
+  display: block;
+}
+.benefit-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #232336;
+  margin: 0 0 5px 0;
+}
+.benefit-desc {
+  font-size: 1.04rem;
+  color: #494a4a;
+  line-height: 1.5;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .benefits-grid { grid-template-columns: 1fr; }
+  .benefits-heading { font-size: 2rem; }
+}
+</style>
+
+
+<section class="plc-conclusion-section">
+  <div class="plc-conclusion-grid">
+    <div class="plc-conclusion-text">
+      <p>
+        At Galexon, we're more than just an automation solution provider – we're your partner in elevating your industrial operations. Contact us today to explore how our expertise in robot programming, fixture development, and PLC programming can elevate your automation infrastructure and fuel your business success.
+      </p>
+    </div>
+    <div class="plc-conclusion-image-box">
+      <img src="images/PLC-robot-programming.jpg" alt="PLC Automation Panel" />
+      <button class="plc-conclusion-play-btn"><span>&#9654;</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.plc-conclusion-section {
+  background: #f9d5fa;
+  padding: 70px 0 58px 0;
+}
+.plc-conclusion-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  gap: 34px;
+}
+.plc-conclusion-text {
+  padding-left: 58px;
+  font-size: 1.18rem;
+  line-height: 1.8;
+  color: #5a3f3f;
+  text-align: left;
+  font-weight: 500;
+}
+.plc-conclusion-image-box {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #f9d5fa;
+}
+.plc-conclusion-image-box img {
+  width: 100%;
+  border-radius: 13px;
+  box-shadow: 0 6px 18px rgba(36,180,210,0.09);
+  display: block;
+}
+.plc-conclusion-play-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #20b8ee;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 18px rgba(47,180,210,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s;
+}
+.plc-conclusion-play-btn:hover {
+  background: #0c0e0e;
+}
+@media (max-width: 1000px) {
+  .plc-conclusion-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .plc-conclusion-text {
+    padding-left: 0;
+    font-size: 1.07rem;
+    text-align: center;
+  }
+  .plc-conclusion-image-box {
+    margin: 0 auto;
+    max-width: 98vw;
+  }
+}
+</style>
+
+
+
+<section class="mission-vision-section">
+  <div class="mission-vision-grid">
+    <div class="mission-vision-card">
+      <img src="images/targeting-1 (1).png" alt="Mission Icon" class="mission-vision-icon">
+      <div>
+        <h3 class="mission-vision-title">Our Mission</h3>
+        <p class="mission-vision-desc">
+          Providing a complete Robotic Automation and Design solution to the client to adopt technology in a cost-effective manner and provide immediate support for the Industrial Automation
+        </p>
+      </div>
+    </div>
+    <div class="mission-vision-card">
+      <img src="images/vision.png" alt="Vision Icon" class="mission-vision-icon">
+      <div>
+        <h3 class="mission-vision-title">Our Vision</h3>
+        <p class="mission-vision-desc">
+          Creating a separate market value for our Services, Ready to take on new challenges in Robotic Automation and in Machineries, achieve industry 4.0 in every client industry through our solutions
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mission-vision-section {
+  background: #fff;
+  padding: 48px 0 56px 0;
+}
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+.mission-vision-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(100,80,170,0.08);
+  padding: 32px 36px 24px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  text-align: left;
+}
+.mission-vision-icon {
+  width: 40px;
+  height: 40px;
+  margin-top: 5px;
+  flex-shrink: 0;
+  filter: invert(44%) sepia(94%) saturate(2312%) hue-rotate(360deg) brightness(97%) contrast(98%);
+  object-fit: contain;
+  display: block;
+}
+.mission-vision-title {
+  font-size: 1.26rem;
+  font-weight: 800;
+  color: #232336;
+  margin: 0 0 7px 0;
+}
+.mission-vision-desc {
+  font-size: 1.07rem;
+  color: #494a4a;
+  line-height: 1.56;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .mission-vision-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+
+
+<section class="goals-section">
+  <div class="goals-header-bg">GALEXON</div>
+  <h2 class="goals-heading"><span>GALEXON</span> Our Goals</h2>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <img src="images/goal 1.png" alt="Goal 1 Icon" class="goal-icon">
+      <h3 class="goal-title">Goal #1</h3>
+      <p class="goal-desc">
+        Introduce innovation in our customer place through our service and support
+      </p>
+    </div>
+    <div class="goal-card">
+      <img src="images/goal 2.png" alt="Goal 2 Icon" class="goal-icon">
+      <h3 class="goal-title">Goal #2</h3>
+      <p class="goal-desc">
+        Boost productivity by upto 150% in customer place
+      </p>
+    </div>
+    <div class="goal-card">
+      <img src="images/goal 3.png" alt="Goal 3 Icon" class="goal-icon">
+      <h3 class="goal-title">Goal #3</h3>
+      <p class="goal-desc">
+        Get repeat orders and referrals from the customer
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+.goals-section {
+  background: #fff;
+  padding: 64px 0 50px 0;
+  text-align: center;
+  position: relative;
+}
+.goals-header-bg {
+  font-size: 4rem;
+  opacity: 0.06;
+  color: #222;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42px;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.goals-heading {
+  color: #232336;
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 0 0 36px 0;
+  letter-spacing: .01em;
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  display: inline-block;
+  padding: 0 28px;
+}
+.goals-heading span {
+  color: #fa9736;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: block;
+  letter-spacing: 0.11em;
+}
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 32px;
+  max-width: 1230px;
+  margin: 0 auto;
+  z-index: 1;
+  position: relative;
+}
+.goal-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 22px 0 rgba(124,97,135,0.10);
+  padding: 38px 36px 30px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 220px;
+  transition: box-shadow 0.15s;
+}
+.goal-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  filter: invert(53%) sepia(96%) saturate(1755%) hue-rotate(335deg) brightness(109%) contrast(104%);
+  object-fit: contain;
+  display: block;
+}
+
+.goal-title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #232336;
+  margin: 0 0 13px 0;
+}
+.goal-desc {
+  font-size: 1.05rem;
+  color: #454647;
+  line-height: 1.4;
+  margin: 0;
+}
+@media (max-width: 980px) {
+  .goals-grid { grid-template-columns: 1fr; }
+  .goals-header-bg { font-size: 2.4rem; top: 85px; }
+  .goals-section { padding: 42px 0 26px 0; }
+  .goals-heading { font-size: 2rem; }
+}
+</style>
+
+
+<footer class="footer-section">
+  <div class="footer-wave-top">
+    <svg viewBox="0 0 1600 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="footer-wave-svg">
+      <path d="M0 80 Q320 0 640 40 T1280 50 T1600 20 V80 H0 Z" fill="#191e27"/>
+    </svg>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 class="footer-title">Pan India Sales &amp; Service Support</h3>
+      <div class="footer-locations">
+        <div>
+          Kerala<br>
+          Hyderabad<br>
+          Viskapattinam
+        </div>
+        <div>
+          Delhi<br>
+          Gujarat<br>
+          Pune
+        </div>
+      </div>
+      <div class="footer-partner-title">Our Associate Partner</div>
+      <img src="images/adhesiomatic-logo.png" alt="Adhesiomatic Logo" class="footer-partner-logo">
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-title">Contact Us</h3>
+      <div class="footer-contact-heading">Industrial Design &amp; Mgf.Solution</div>
+      <div class="footer-contact-info">
+        +91 7200046755 / +91 8056999120<br>
+        info@galexon.com
+      </div>
+      <div class="footer-contact-heading">For Robotic Automation</div>
+      <div class="footer-contact-info">
+        +91 9986999120 / +91 7200059256<br>
+        projects@galexonrobotics.com
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-title">Just Reach Us</h3>
+      <div class="footer-contact-heading">Corporate Office</div>
+      <div class="footer-contact-info">
+        7/50-12-2, Opposite to Corporate Office,<br>
+        Keeranatham, Saravanampatti,<br>
+        Coimbatore - 641035, Tamil Nadu.
+      </div>
+      <div class="footer-contact-heading">Manufacturing</div>
+      <div class="footer-contact-info">
+        7/50-12-4, Opposite to Corporate Office,<br>
+        Kallukuli, Keeranatham, Saravanampatti,<br>
+        Coimbatore - 641035, Tamil Nadu.
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<style>
+.footer-section {
+  background: #191e27;
+  color: #f6f6f9;
+  position: relative;
+  padding: 0 0 18px 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+.footer-wave-top {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  height: 56px;
+  position: relative;
+  top: -2px;
+}
+.footer-wave-svg {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr 1fr;
+  gap: 40px 28px;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  padding-top: 20px;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 220px;
+}
+.footer-title {
+  color: #25cfff;
+  font-size: 1.33rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  letter-spacing: .01em;
+}
+.footer-locations {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 14px;
+  color: #f4f5fb;
+  font-size: 1.04rem;
+  font-weight: 400;
+}
+.footer-partner-title {
+  margin: 18px 0 2px 0;
+  font-size: 1.09rem;
+  color: #25cfff;
+  font-weight: 700;
+}
+.footer-partner-logo {
+  width: 140px;
+  margin-top: 6px;
+  background: #fff;
+  border-radius: 4px;
+  padding: 4px 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.footer-contact-heading {
+  color: #25cfff;
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1px;
+}
+.footer-contact-info {
+  color: #f6f6f9;
+  font-size: 1.03rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+@media (max-width: 1000px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 35px; text-align: center; }
+  .footer-col { align-items: center; }
+  .footer-wave-top, .footer-wave-svg { height: 38px; }
+}
+
+</style>

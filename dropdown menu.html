@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galexon Engineering Industries</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Bar Styles */
+        .header-top {
+            padding: 15px 50px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .header-contact {
+            display: flex;
+            gap: 40px;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-section {
+            background-color: #cff7fa;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .why-choose-section .section-title {
+            margin-bottom: 20px;
+        }
+
+        .choose-us-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 10px 20px;
+        }
+
+        .choose-item {
+            background: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .choose-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .choose-description {
+            display: none;
+            margin: 15px 0 0 55px;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .choose-item.active {
+            background: #fff;
+            transform: translateX(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .choose-item.active .orange-arrow {
+            transform: rotate(90deg);
+        }
+
+        .choose-item.active .choose-description {
+            display: block;
+        }
+
+        .orange-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .choose-icon {
+            background: #fff3e0;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .orange-arrow {
+            color: #ff7b00;
+            font-size: 14px;
+        }
+
+        .choose-item h3 {
+            color: #333;
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .choose-us-list {
+                padding: 0 15px;
+            }
+            
+            .choose-item h3 {
+                font-size: 1rem;
+            }
+
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-label {
+            color: #14adee;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .contact-value {
+            color: #333;
+            font-size: 15px;
+        }
+
+        .btn-quote {
+            background: #ff7b00;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-quote:hover {
+            background: #e66e00;
+        }
+
+        /* Navigation Styles */
+        .nav-wrap {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 0 50px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: #333;
+            text-decoration: none;
+            padding: 20px 0;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-menu .services {
+            position: relative;
+        }
+
+        .nav-menu .services > a::after {
+            content: '▾';
+            display: inline-block;
+            margin-left: 4px;
+            font-size: 12px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -20px;
+            background: #fff;
+            min-width: 260px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            padding: 8px 0;
+            z-index: 1000;
+        }
+
+        .services:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .dropdown-item:hover {
+            background: #f0f9ff;
+            color: #14adee;
+        }
+
+        .has-submenu {
+            position: relative;
+        }
+
+        .has-submenu > a::after {
+            content: '›';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: -8px;
+            background: #fff;
+            min-width: 220px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            padding: 8px 0;
+        }
+
+        .has-submenu:hover .submenu {
+            display: block;
+        }
+
+        .btn-brochure {
+            background: #ff7b00;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-brochure:hover {
+            background: #e66e00;
+        }
+
+        /* Page Banner */
+        .page-banner {
+            background: linear-gradient(rgba(33, 44, 70, 0.8), rgba(33, 44, 70, 0.9)), url('images/industrial-robot.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .page-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #14adee;
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/Galexon Logo.png" alt="Galexon Group of Companies">
+            </a>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="#14adee" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02c-.37-1.11-.56-2.3-.56-3.53c0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99C3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                    </svg>
+                </div>
+                <div class="contact-text">
+                    <span>Call Us Now:</span>
+                    <a href="tel:+917200046755">+91 7200046755</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="#14adee" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5l-8-5V6l8 5l8-5v2z"/>
+                    </svg>
+                </div>
+                <div class="contact-text">
+                    <span>Send Mail Us:</span>
+                    <a href="mailto:info@galexon.com">info@galexon.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="header-buttons">
+            <a href="#" class="btn-quote">Get a Quote</a>
+            
+        </div>
+    </div>
+   
+
+    <nav>
+  <div class="nav-container">
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li class="has-dropdown">
+        <a href="#">
+          Services
+          <span class="dropdown-arrow">▾</span>
+        </a>
+         <ul class="dropdown-menu">
+          <li class="has-submenu">
+            <a href="dropdown menu.html" class="dropdown-item">
+              Galexon Engineering Industries
+              <span class="submenu-arrow"></span>
+            </a>
+            <ul class="submenu">
+              <li><a href="dropdown menu.html">New Product Development</a></li>
+              <li><a href="dropdown menu.html">Reverse Engineering</a></li>
+              <li><a href="dropdown menu.html">Corporate Training</a></li>
+              
+            </ul>
+          </li>
+          <li class="has-submenu">
+  <a href="#">Galexon Robotics</a>
+  <ul class="submenu">
+    <li><a href="galexon robotics.html">Robotic Welding Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Tending Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Material Handling Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Spray Painting Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Assembly line Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Glue Dispensing Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Vision cobots for inspection</a></li>
+    <li><a href="galexon robotics.html">Industry Robots and PLC Programming</a></li>
+  </ul>
+</li>
+
+          <li><a href="mechanical-training.html" class="dropdown-item">Mechanical Industrial Training</a></li>
+        </ul>
+      </li>
+      <li><a href="products.html">Our Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="mechanical-training.html">Mechanical Industrial Training</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<style>
+  /* Basic nav styling */
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: #fff;
+}
+.nav-menu > li {
+  position: relative;
+}
+.nav-menu a {
+  padding: 12px 20px;
+  display: block;
+  font-weight: 600;
+  color: #23262e;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-menu a:hover,
+.nav-menu .active {
+  color: #fa9000;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(36, 180, 210, 0.11);
+  border-radius: 12px;
+  min-width: 230px;
+  position: absolute;
+  top: 44px;
+  left: 0;
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+}
+.has-dropdown:hover > .dropdown-menu,
+.has-dropdown:focus-within > .dropdown-menu {
+  display: flex;
+}
+
+/* Dropdown item */
+.dropdown-menu li {
+  width: 100%;
+  position: relative;
+}
+.dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  color: #23262e;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dropdown-item:hover, .dropdown-item:focus,
+.dropdown-menu li a:hover, .dropdown-menu li a:focus {
+  background: #eaf6fa;
+  color: #fa9000;
+  border-radius: 7px;
+}
+
+/* Submenu */
+.submenu {
+  list-style: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: #fff;
+  min-width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.11);
+  padding: 8px 0;
+  display: none;
+  flex-direction: column;
+  z-index: 100;
+}
+.has-submenu:hover > .submenu,
+.has-submenu:focus-within > .submenu {
+  display: flex;
+}
+
+/* Arrows */
+.dropdown-arrow,
+.submenu-arrow {
+  font-size: 0.8em;
+  margin-left: 8px;
+  color: #fa9000;
+  user-select: none;
+}
+
+</style>
+
+
+    <!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>Galexon Engineering Industries</h1>
+    <div class="breadcrumb">
+      <a href="index.html">HOME</a> <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">GALEXON ENGINEERING INDUSTRIES</span>
+    </div>
+    <div class="hero-bg-text">Galexon</div>
+  </div>
+</section>
+
+
+<section class="npd-section">
+  <div class="npd-container">
+    <!-- Left: Image/Video -->
+    <div class="npd-media">
+      <img src="images/new-product-development.jpg" alt="New Product Development" />
+      <!-- If you want to overlay a play button:
+      <div class="npd-play-btn">&#9654;</div>
+      -->
+    </div>
+    <!-- Right: Text Content -->
+    <div class="npd-content">
+      <h2>New Product Development Services:<br>Unleashing Innovation Across Industries</h2>
+      <p>
+        We take pride in being at the forefront of New Product Development (NPD), providing cutting-edge solutions that cater to a diverse range of industries. Our expert team of innovators is dedicated to guiding you through every stage of the development process, from concept to market launch. Here are the NPD services we offer, tailored to reshape your industry and elevate your business.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="npd-steps-section">
+  <div class="npd-steps-grid">
+    <div class="npd-step-card">
+      <div class="npd-step-icon">
+        <img src="images/solution.png" alt="Ideation and Conceptualization Icon" />
+      </div>
+      <h3>Ideation and Conceptualization</h3>
+      <p>Our NPD journey begins with brainstorming sessions and market research to conceptualize breakthrough ideas that align with your industry's needs and your company's vision.</p>
+    </div>
+    <div class="npd-step-card">
+      <div class="npd-step-icon">
+        <img src="images/design-thinking.png" alt="Design and Prototyping Icon" />
+      </div>
+      <h3>Design and Prototyping</h3>
+      <p>Our skilled designers and engineers transform ideas into tangible prototypes, allowing you to visualize and test your product before proceeding to mass production.</p>
+    </div>
+    <div class="npd-step-card">
+      <div class="npd-step-icon">
+        <img src="images/accuracy.png" alt="Market Analysis and Validation Icon" />
+      </div>
+      <h3>Market Analysis and Validation</h3>
+      <p>We conduct in-depth market analysis to ensure your new product meets current market demands and holds a competitive edge in your industry.</p>
+    </div>
+    <div class="npd-step-card">
+      <div class="npd-step-icon">
+        <img src="images/laptop.png" alt="Testing and Quality Assurance Icon" />
+      </div>
+      <h3>Testing and Quality Assurance</h3>
+      <p>We rigorously test and refine prototypes to ensure optimal performance, safety, and compliance with industry regulations.</p>
+    </div>
+  </div>
+    <!-- Process Cards -->
+    <div class="process-cards">
+        <div class="process-card">
+            <div class="card-icon">
+                <img src="images/refinance.png" alt="Product Refinement Icon" />
+            </div>
+            <h3>Product Refinement and Optimization</h3>
+            <p>Feedback from testing and client inputs drive continuous refinement, ensuring the final product meets and exceeds your expectations.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="card-icon">
+                <img src="images/conveyor-belt.png" alt="Manufacturing Icon" />
+            </div>
+            <h3>Manufacturing and Production</h3>
+            <p>With seamless scalability, we facilitate the transition from prototyping to full-scale manufacturing, ensuring a smooth market launch.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="card-icon">
+                <img src="images/intellectual-property.png" alt="IP Protection Icon" />
+            </div>
+            <h3>Intellectual Property Protection</h3>
+            <p>We prioritize safeguarding your intellectual property, providing robust measures to protect your ideas and innovations.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="card-icon">
+                <img src="images/launch.png" alt="Market Launch Icon" />
+            </div>
+            <h3>Market Launch Support</h3>
+            <p>Our services extend beyond product development, including marketing strategies and launch support to maximize product visibility and market success.</p>
+        </div>
+    </div>
+
+    <style>
+        .process-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            margin-bottom: 20px;
+        }
+
+        .card-icon img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .process-card h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+        }
+
+        .process-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .process-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Industries We Serve Section -->
+    <div class="industries-section">
+        <section class="banner-section">
+  <div class="banner-bg-text">Galexon</div>
+  <div class="banner-title">GALEXON</div>
+  <!-- Your page/content heading and the rest... -->
+</section>
+
+        <style>
+            .banner-section {
+  position: relative;
+  background: #cff7fa; /* or your section color */
+  width: 100%;
+  min-height: 240px;   /* adjust as needed */
+  padding-top: 30px;
+  padding-bottom: 5px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.banner-bg-text {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8vw;           /* responsive, try 8vw~12vw for dramatic effect */
+  font-weight: 900;
+  color: #89bfc3;           /* very light blue-gray, or use rgba for low opacity */
+  opacity: 0.15;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -6px;
+  z-index: 1;
+  white-space: nowrap;
+  line-height: 1;
+}
+.banner-title {
+  color: #fa9000;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  z-index: 2;
+  position: relative;
+  margin-bottom: 0.8em;
+}
+@media (max-width: 800px) {
+  .banner-bg-text {
+    font-size: 14vw; /* Increase relative size on small screens */
+  }
+  .banner-title {
+    font-size: 2rem;
+  }
+}
+
+        </style>
+            <h2>Industries We Serve</h2>
+        </div>
+
+        <div class="industries-grid">
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/autonomous-car.png" alt="Automotive" />
+                </div>
+                <h3>Automotive and Transportation</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/healthcare.png" alt="Healthcare" />
+                </div>
+                <h3>Healthcare and Medical Devices</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/engineering.png" alt="Aerospace" />
+                </div>
+                <h3>Aerospace and Defence</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/electronic-devices.png" alt="Consumer Electronics" />
+                </div>
+                <h3>Consumer Electronics</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/dish.png" alt="Food and Beverages" />
+                </div>
+                <h3>Food and Beverages</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/milling-machine.png" alt="Industrial Equipment" />
+                </div>
+                <h3>Industrial Equipment</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/utilization.png" alt="Energy and Utilities" />
+                </div>
+                <h3>Energy and Utilities</h3>
+            </div>
+
+            <div class="industry-item">
+                <div class="industry-icon">
+                    <img src="images/home-appliance.png" alt="Home Appliances" />
+                </div>
+                <h3>Home Appliances</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="why-choose-section">
+        <div class="section-title">
+            <span class="highlight">GALEXON</span>
+            <h2>Why Choose Us</h2>
+        </div>
+
+        <div class="choose-us-list">
+            <div class="choose-item" onclick="toggleDescription(this)">
+                <div class="choose-header">
+                    <div class="choose-icon">
+                        <div class="orange-arrow">▶</div>
+                    </div>
+                    <h3>Innovation-driven Approach</h3>
+                </div>
+                <p class="choose-description">Our passion for innovation fuels creativity and ensures we deliver game-changing solutions for your industry.</p>
+            </div>
+
+            <div class="choose-item" onclick="toggleDescription(this)">
+                <div class="choose-header">
+                    <div class="choose-icon">
+                        <div class="orange-arrow">▶</div>
+                    </div>
+                    <h3>Cross-Industry Expertise</h3>
+                </div>
+                <p class="choose-description">With experience across diverse sectors, we bring a unique perspective to your product development, tailored to your industry's specific requirements.</p>
+            </div>
+
+            <div class="choose-item" onclick="toggleDescription(this)">
+                <div class="choose-header">
+                    <div class="choose-icon">
+                        <div class="orange-arrow">▶</div>
+                    </div>
+                    <h3>Customer-centric Focus</h3>
+                </div>
+                <p class="choose-description">Your vision is our priority, and we work closely with you to ensure the final product aligns with your target market's needs and preferences.</p>
+            </div>
+
+            <div class="choose-item" onclick="toggleDescription(this)">
+                <div class="choose-header">
+                    <div class="choose-icon">
+                        <div class="orange-arrow">▶</div>
+                    </div>
+                    <h3>Quality and Reliability</h3>
+                </div>
+                <p class="choose-description">Our stringent quality assurance protocols guarantee products that perform flawlessly and exceed industry standards.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDescription(element) {
+            // Remove active class from all items
+            document.querySelectorAll('.choose-item').forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+            // Toggle active class on clicked item
+            element.classList.toggle('active');
+        }
+
+        function showSection(sectionId, event) {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            // Hide all sections first
+            const sections = ['npd-section', 'reverse-engineering-section', 'corporate-training-section'];
+            sections.forEach(section => {
+                const el = document.querySelector('.' + section);
+                if (el) {
+                    el.style.display = 'none';
+                }
+            });
+
+            // Show the selected section
+            const selectedSection = document.querySelector('.' + sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+                // Scroll to the section
+                selectedSection.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Update the banner title based on section
+            const bannerTitle = document.querySelector('.page-banner h1');
+            const breadcrumbSpan = document.querySelector('.breadcrumb span:last-child');
+            let title = '';
+            
+            switch(sectionId) {
+                case 'npd-section':
+                    title = 'New Product Development';
+                    break;
+                case 'reverse-engineering-section':
+                    title = 'Reverse Engineering';
+                    break;
+                case 'corporate-training-section':
+                    title = 'Corporate Training';
+                    break;
+            }
+
+            if (bannerTitle) bannerTitle.textContent = title;
+            if (breadcrumbSpan) breadcrumbSpan.textContent = title.toUpperCase();
+
+            // Update URL hash without scrolling
+            const newUrl = window.location.pathname + '#' + 
+                (sectionId === 'npd-section' ? 'new-product' : 
+                 sectionId === 'reverse-engineering-section' ? 'reverse' : 
+                 sectionId === 'corporate-training-section' ? 'training' : '');
+            window.history.pushState(null, '', newUrl);
+        }
+
+        // Show section based on URL hash on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash === 'new-product') {
+                showSection('npd-section');
+            } else if (hash === 'reverse') {
+                showSection('reverse-engineering-section');
+            } else if (hash === 'training') {
+                showSection('corporate-training-section');
+            } else {
+                showSection('npd-section'); // Default section
+            }
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash === 'new-product') {
+                showSection('npd-section');
+            } else if (hash === 'reverse') {
+                showSection('reverse-engineering-section');
+            } else if (hash === 'training') {
+                showSection('corporate-training-section');
+            } else {
+                showSection('npd-section');
+            }
+        });
+    </script>
+
+    <style>
+        /* Section Display States */
+        .npd-section,
+        .reverse-engineering-section,
+        .corporate-training-section {
+            display: none; /* Initially hidden */
+        }
+        
+        .industries-section {
+            background-color: #cff7fa;
+            padding: 10px 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+        }
+
+        .section-title .highlight {
+            color: #ff7b00;
+            font-size: 1rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .section-title h2 {
+            color: #333;
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .industry-item {
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .industry-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .industry-icon {
+            margin-bottom: 10px;
+        }
+
+        .industry-icon img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .industry-item h3 {
+            color: #333;
+            font-size: 0.95rem;
+            margin: 0;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 1024px) {
+            .industries-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .industries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .industries-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .industry-item {
+                padding: 12px;
+            }
+            .industry-icon img {
+                width: 35px;
+                height: 35px;
+            }
+            .industry-item h3 {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+</section>
+
+<style>
+.npd-steps-section {
+  background: #cff7fa;
+  padding: 40px 0 60px 0;
+}
+.npd-steps-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 32px;
+  padding: 0 20px;
+}
+.npd-step-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 15px rgba(30,30,70,0.07);
+  padding: 28px 28px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow 0.2s;
+}
+.npd-step-card:hover {
+  box-shadow: 0 4px 24px rgba(250,144,0,0.12);
+}
+.npd-step-icon {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+.npd-step-icon img {
+  width: 46px;
+  height: 46px;
+  display: block;
+  object-fit: contain;
+}
+.npd-step-card h3 {
+  font-size: 1.27rem;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+  color: #23262f;
+}
+.npd-step-card p {
+  font-size: 1rem;
+  color: #444;
+  margin: 0;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .npd-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .npd-step-card {
+    align-items: center;
+    text-align: center;
+  }
+}
+</style>
+
+  
+</section>
+
+
+
+
+
+<div class="npd-step-icon">
+  <svg width="38" height="38" fill="none" stroke="#fc9000" stroke-width="2"><circle cx="19" cy="19" r="18" stroke="#ffb54d" fill="#fff3e0"/><path d="M19 12a5 5 0 015 5c0 2.5-2 5-5 7-3-2-5-4.5-5-7a5 5 0 015-5z"/></svg>
+</div>
+
+
+    <!-- Product Development Content -->
+    <div class="content-section">
+        <style>
+            .content-section {
+                padding: 80px 50px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+                align-items: center;
+            }
+
+            .content-image img {
+                width: 100%;
+                border-radius: 8px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            }
+
+            .content-text h2 {
+                font-size: 2.5rem;
+                color: #333;
+                margin-bottom: 25px;
+            }
+
+            .content-text p {
+                color: #666;
+                font-size: 16px;
+                line-height: 1.7;
+                margin-bottom: 20px;
+            }
+
+            .features-list {
+                list-style: none;
+                padding: 0;
+                margin: 30px 0;
+            }
+
+            .features-list li {
+                position: relative;
+                padding-left: 30px;
+                margin-bottom: 15px;
+                color: #333;
+            }
+
+            .features-list li:before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: #14adee;
+                font-weight: bold;
+            }
+
+            .btn-learn-more {
+                display: inline-block;
+                background: #14adee;
+                color: #fff;
+                padding: 12px 30px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-weight: 500;
+                transition: background 0.3s;
+            }
+
+            .btn-learn-more:hover {
+                background: #1197d0;
+            }
+        </style>
+        
+           
+
+<!-- Reverse Engineering Section -->
+<section class="reverse-engineering-section">
+    <section class="blue-section"></section>
+
+    <div class="banner-section">
+        <div class="banner-bg-text">GALEXON</div>
+        <div class="banner-title">Reverse Engineering Solutions</div>
+    </div>
+
+    <div class="reverse-content">
+        <div class="reverse-media">
+            <img src="images/reverse-engineering.jpg" alt="Reverse Engineering Process">
+            <div class="experience-badge">15+ Years Experience</div>
+        </div>
+        <div class="reverse-text">
+            <h2>Advanced Reverse Engineering Solutions</h2>
+            <p>Our comprehensive reverse engineering services help businesses understand, optimize, and enhance existing products. We combine cutting-edge technology with expert analysis to deliver precise solutions that drive innovation and improvement.</p>
+        </div>
+    </div>
+
+    <div class="reverse-capabilities">
+        <h3>Our Reverse Engineering Capabilities</h3>
+        <div class="capabilities-grid">
+            <div class="capability-card">
+                <div class="capability-icon">
+                    <img src="images/drawing.png" alt="3D Scanning">
+                </div>
+                <h4>3D Scanning & Digitization</h4>
+                <p>High-precision scanning technology to create accurate digital models of physical objects.</p>
+            </div>
+            
+            <div class="capability-card">
+                <div class="capability-icon">
+                    <img src="images/competitive.png" alt="CAD Modeling">
+                </div>
+                <h4>CAD Modeling & Documentation</h4>
+                <p>Converting scan data into detailed CAD models with complete technical documentation.</p>
+            </div>
+            
+            <div class="capability-card">
+                <div class="capability-icon">
+                    <img src="images/targeting-1.png" alt="Analysis">
+                </div>
+                <h4>Design Analysis & Optimization</h4>
+                <p>Comprehensive analysis of components for performance optimization and improvements.</p>
+            </div>
+            
+            <div class="capability-card">
+                <div class="capability-icon">
+                    <img src="images/prototype.png" alt="Prototyping">
+                </div>
+                <h4>Rapid Prototyping</h4>
+                <p>Quick creation of physical prototypes using advanced manufacturing techniques.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <h3>Benefits of Our Reverse Engineering Services</h3>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <div class="benefit-content">
+                    <h4>Cost Reduction</h4>
+                    <p>Optimize design and manufacturing processes to reduce production costs</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <div class="benefit-content">
+                    <h4>Quality Enhancement</h4>
+                    <p>Identify and implement improvements in product design and functionality</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <div class="benefit-content">
+                    <h4>Time Efficiency</h4>
+                    <p>Accelerate product development and modification processes</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <div class="benefit-content">
+                    <h4>Legacy Support</h4>
+                    <p>Maintain and improve legacy products with outdated or missing documentation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .reverse-engineering-section {
+            background-color: #fff;
+            padding-bottom: 60px;
+        }
+        
+        .reverse-content {
+            max-width: 1200px;
+            margin: 0;
+            display: flex;
+            gap: 50px;
+            padding: 0 ;
+            align-items: center;
+        }
+        
+        .reverse-media {
+            flex: 1;
+            position: relative;
+        }
+        
+        .reverse-media img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .reverse-text {
+            flex: 1;
+        }
+        
+        .reverse-text h2 {
+            color: #333;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .reverse-text p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0;
+            padding: 0 ;
+        }
+        
+        .capability-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .capability-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .capability-icon {
+            margin-bottom: 15px;
+        }
+        
+        .capability-icon img {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .capability-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .capability-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .benefits-section {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding: 0 20px;
+        }
+        
+        .benefits-section h3 {
+            text-align: center;
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .benefit-icon {
+            background: #fa8600;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .benefit-content h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .benefit-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .capabilities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .reverse-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .reverse-text h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .capability-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</section>
+
+    <style>
+        .reverse-engineering-section {
+            background-color: #fff3e0;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reverse-content {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+            gap: 50px;
+            padding: 20px;
+        }
+
+        .reverse-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .reverse-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .reverse-text {
+            flex: 1;
+            text-align: left;
+            padding: 20px;
+        }
+
+        .reverse-text h2 {
+            color: #ff7b00;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .reverse-text p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .reverse-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .reverse-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .reverse-text {
+                text-align: center;
+            }
+        }}
+    </style>
+</body>
+</html><!-- HERO BANNER -->
+<section class="hero-banner">
+  <div class="hero-bg-watermark">Galexon</div>
+  <div class="hero-galexon-title">GALEXON</div>
+  <h1 class="hero-main-title">Reverse engineering</h1>
+</section>
+
+<!-- TWO-COLUMN CONTENT -->
+<section class="reverse-section">
+    <section class="peach-section"></section>
+
+  <div class="reverse-container">
+    <div class="reverse-img-side">
+      <img src="images/reverse-engineering.jpg" alt="Reverse Engineering" />
+      <!-- Optional play icon: -->
+      <span class="reverse-play"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#14adee" fill-opacity=".94"/><polygon points="20,16 34,24 20,32" fill="#fff"/></svg></span>
+    </div>
+    <div class="reverse-text-side">
+      <h2>Reverse Engineering Solutions: Unravelling Innovation for Your Industry</h2>
+      <p>
+        Welcome to Galexon Engineering Industries, a leading provider of Reverse Engineering solutions that unlock hidden potential within existing products and designs. Our expert team of engineers and designers is dedicated to unravelling the complexities of your products, creating innovative solutions that optimize performance, enhance functionality, and breathe new life into your offerings. Explore the array of Reverse Engineering services we provide to reshape your industry and accelerate your business growth.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="content-boxes-section">
+  <div class="content-boxes-grid">
+    <div class="content-box">
+      <div class="content-icon">
+        <!-- Example icon SVG -->
+        <svg width="36" height="36" fill="none" stroke="#fc9000" stroke-width="2" viewBox="0 0 24 24" >
+          <circle cx="12" cy="12" r="10" fill="#fff3e0"/>
+          <path d="M16 8l-6 4 6 4V8z" stroke="#fc9000"/>
+        </svg>
+      </div>
+      
+
+      <section class="reverse-features-section">
+  <div class="reverse-features-grid">
+    <div class="reverse-feature-box">
+      <div class="feature-icon">
+        <!-- Cube/Scan SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="8" y="8" width="22" height="22" rx="5" fill="#fff7e6" stroke="#fa9000"/>
+          <rect x="13" y="13" width="12" height="12" rx="2"/>
+        </svg>
+      </div>
+      <div>
+        <h3>3D Scanning and Data Acquisition</h3>
+        <p>Our state-of-the-art 3D scanning technology captures precise data from physical objects, creating digital representations that serve as the foundation for reverse engineering processes.</p>
+      </div>
+    </div>
+    <div class="reverse-feature-box">
+      <div class="feature-icon">
+        <!-- CAD Modeling SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="8" y="8" width="22" height="22" rx="5" fill="#fff7e6" stroke="#fa9000"/>
+          <rect x="14" y="16" width="10" height="6" rx="1.5"/>
+          <rect x="14" y="13" width="8" height="2" rx="1"/>
+        </svg>
+      </div>
+      <div>
+        <h3>CAD Modelling and Design Reconstruction</h3>
+        <p>Using advanced Computer-Aided Design (CAD) software, we meticulously reconstruct 3D models from the acquired data, capturing intricate details for accurate replication.</p>
+      </div>
+    </div>
+    <div class="reverse-feature-box">
+      <div class="feature-icon">
+        <!-- Clipboard/Testing SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="11" y="8" width="16" height="22" rx="4" fill="#fff7e6" stroke="#fa9000"/>
+          <rect x="15" y="13" width="8" height="2" rx="1" />
+          <rect x="15" y="17" width="8" height="2" rx="1" />
+        </svg>
+      </div>
+      <div>
+        <h3>Component Analysis and Material Testing</h3>
+        <p>We conduct comprehensive component analysis and material testing to understand the original product's composition, ensuring our reverse engineering efforts yield optimized results.</p>
+      </div>
+    </div>
+    <div class="reverse-feature-box">
+      <div class="feature-icon">
+        <!-- Performance/Evaluation SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="8" y="8" width="22" height="22" rx="5" fill="#fff7e6" stroke="#fa9000"/>
+          <rect x="13" y="22" width="6" height="4" rx="1"/>
+          <rect x="21" y="17" width="4" height="9" rx="1"/>
+          <rect x="13" y="14" width="4" height="12" rx="1"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Performance Evaluation and Enhancement</h3>
+        <p>Our team evaluates the performance of the original product, identifying areas for improvement to enhance efficiency, durability, and overall functionality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reverse-features-section {
+  background: #cdffe0;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+  box-sizing: border-box;
+}
+.reverse-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.reverse-feature-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(36,180,210,0.09);
+  padding: 28px 30px 26px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.feature-icon svg {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.reverse-feature-box h3 {
+  font-size: 1.33rem;
+  font-weight: 700;
+  margin: 0 0 9px 0;
+  color: #23262e;
+}
+.reverse-feature-box p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.58;
+  color: #575757;
+}
+@media (max-width: 900px) {
+  .reverse-features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .reverse-feature-box {
+    padding: 0;
+  }
+}
+</style>
+
+      
+      
+      
+
+<section class="reverse-boxes-section">
+  <div class="reverse-boxes-grid">
+    <div class="reverse-box">
+      <div class="reverse-box-icon">
+        <!-- Example SVG icon (prototype/document) -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="9" y="9" width="20" height="20" rx="4" fill="#fff7e6" stroke="#fa9000"/>
+          <rect x="12" y="14" width="9" height="2" rx="1"/>
+          <rect x="12" y="18" width="14" height="2" rx="1"/>
+          <rect x="12" y="22" width="11" height="2" rx="1"/>
+        </svg>
+      </div>
+      <div class="reverse-box-content">
+        <h3>Prototype Development and Testing</h3>
+        <p>From CAD models, we create functional prototypes for real-world testing, ensuring the newly engineered products meet or surpass the desired performance benchmarks.</p>
+      </div>
+    </div>
+    <div class="reverse-box">
+      <div class="reverse-box-icon">
+        <!-- Example SVG icon (settings/tool) -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="9" y="9" width="20" height="20" rx="4" fill="#fff7e6" stroke="#fa9000"/>
+          <circle cx="19" cy="19" r="4"/>
+          <path d="M19 9v6M19 23v6M23 19h6M9 19h6"/>
+        </svg>
+      </div>
+      <div class="reverse-box-content">
+        <h3>Customization and Adaptation</h3>
+        <p>Our reverse engineering solutions enable product customization and adaptation to cater to specific industry requirements and evolving customer needs.</p>
+      </div>
+    </div>
+    <div class="reverse-box">
+      <div class="reverse-box-icon">
+        <!-- Example SVG icon (bulb/idea for IP) -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <circle cx="19" cy="19" r="18" stroke="#ffb54d" fill="#fff3e0"/>
+          <path d="M19 12a5 5 0 0 1 5 5c0 2.5-2 5-5 7-3-2-5-4.5-5-7a5 5 0 0 1 5-5z" stroke="#fa9000"/>
+        </svg>
+      </div>
+      <div class="reverse-box-content">
+        <h3>Intellectual Property Compliance</h3>
+        <p>We prioritize the protection of your intellectual property and ensure strict adherence to legal and ethical standards throughout the reverse engineering process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  
+.reverse-boxes-section {
+  background: #fbead3;
+  padding: 48px 24px;
+}
+.reverse-boxes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.reverse-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(36,180,210,0.09);
+  padding: 26px 32px 26px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.reverse-box-icon svg {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.reverse-box-content h3 {
+  font-size: 1.33rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+  margin-top: 0;
+  color: #23262e;
+}
+.reverse-box-content p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.58;
+  color: #575757;
+}
+@media (max-width: 900px) {
+  .reverse-boxes-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .reverse-box {
+    padding: 18px 16px;
+  }
+}
+</style>
+<section class="industries-serve-section">
+  <div class="industries-header-bg">Galexon</div>
+  <div class="industries-header-orange">GALEXON</div>
+  <h2 class="industries-main-title">Industries We Serve</h2>
+  <div class="industries-grid">
+    <div class="industry-item">
+      <img src="images/" alt="Play Icon" width="28" height="28" />
+
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <circle cx="19" cy="19" r="16" stroke="#fa9000" fill="#fff7e6"/>
+          <path d="M19 11v7l5 3" stroke="#fa9000"/>
+        </svg>
+      </span>
+      <span>Aerospace and Defence</span>
+    </div>
+    <div class="industry-item">
+      <!-- Healthcare Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <rect x="8" y="14" width="22" height="10" rx="5" stroke="#fa9000" fill="#fff7e6"/>
+          <circle cx="19" cy="19" r="4.5" />
+        </svg>
+      </span>
+      <span>Healthcare and Medical Devices</span>
+    </div>
+    <div class="industry-item">
+      <!-- Manufacturing Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <rect x="8" y="22" width="22" height="7" rx="2" stroke="#fa9000" fill="#fff7e6"/>
+          <rect x="15" y="15" width="6" height="6" rx="2"/>
+          <rect x="23" y="15" width="6" height="6" rx="2"/>
+        </svg>
+      </span>
+      <span>Manufacturing and Production</span>
+    </div>
+    <div class="industry-item">
+      <!-- Consumer Electronics Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <rect x="12" y="12" width="14" height="14" rx="2" stroke="#fa9000" fill="#fff7e6"/>
+          <rect x="15" y="26" width="8" height="2" rx="1"/>
+        </svg>
+      </span>
+      <span>Consumer Electronics</span>
+    </div>
+    <div class="industry-item">
+      <!-- Automotive Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <rect x="10" y="20" width="18" height="7" rx="3" stroke="#fa9000" fill="#fff7e6"/>
+          <circle cx="13" cy="27" r="2.2" />
+          <circle cx="25" cy="27" r="2.2" />
+        </svg>
+      </span>
+      <span>Automotive and Transportation</span>
+    </div>
+    <div class="industry-item">
+      <!-- Industrial Machinery Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <rect x="9" y="17" width="20" height="9" rx="4" stroke="#fa9000" fill="#fff7e6"/>
+          <circle cx="14" cy="27" r="1.5"/>
+          <circle cx="24" cy="27" r="1.5"/>
+        </svg>
+      </span>
+      <span>Industrial Machinery and Equipment</span>
+    </div>
+    <div class="industry-item">
+      <!-- Construction Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <rect x="13" y="16" width="12" height="12" rx="2" stroke="#fa9000" fill="#fff7e6"/>
+          <rect x="13" y="25" width="12" height="3" rx="1.5"/>
+        </svg>
+      </span>
+      <span>Architectural and Construction</span>
+    </div>
+    <div class="industry-item">
+      <!-- Renewable Energy Icon SVG -->
+      <span class="industry-icon">
+        <svg width="34" height="34" fill="none" stroke="#fa9000" stroke-width="2" viewBox="0 0 38 38">
+          <circle cx="19" cy="19" r="12" stroke="#fa9000" fill="#fff7e6"/>
+          <path d="M19 14v4.5l3.5 2" />
+        </svg>
+      </span>
+      <span>Renewable Energy</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.industries-serve-section {
+  background: #fbead3;
+  padding: 58px 0 30px 0;
+  position: relative;
+  text-align: center;
+}
+.industries-header-bg {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7vw;
+  color: #dabfa5;
+  font-weight: 900;
+  opacity: 0.15;
+  letter-spacing: -6px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 1;
+}
+.industries-header-orange {
+  position: relative;
+  z-index: 2;
+  display: block;
+  color: #fa9000;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-bottom: 7px;
+}
+.industries-main-title {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #23262e;
+  margin: 0 0 40px 0;
+  position: relative;
+  letter-spacing: 0.01em;
+  z-index: 2;
+}
+.industries-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px 56px;
+  max-width: 1200px;
+  margin: 0 auto 0 auto;
+  position: relative;
+  z-index: 2;
+  text-align: left;
+}
+.industry-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #232629;
+}
+.industry-icon svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  color: #fa9000;
+}
+.industry-item span:last-child {
+  display: inline-block;
+  max-width: 210px;
+  font-size: 1.13rem;
+  font-weight: 500;
+  color: #232324;
+}
+@media (max-width: 1100px) {
+  .industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 38px;
+  }
+}
+@media (max-width: 700px) {
+  .industries-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .industries-main-title { font-size: 1.45rem; }
+}
+</style>
+
+<section class="why-choose-us-section">
+  <h2 class="why-choose-main-title">Why Choose Us</h2>
+  <ul class="why-choose-list">
+    <li class="why-choose-item">
+      <button class="choose-toggler">
+        <span class="icon">
+          <!-- SVG Play Icon -->
+          <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fa9000" fill-opacity=".85"/><polygon points="13,10 25,16 13,22" fill="#fff"/></svg>
+        </span>
+        <span>Innovation-driven Approach</span>
+      </button>
+      <div class="choose-content">
+        Our passion for innovation drives us to uncover new possibilities and solutions within existing products.
+      </div>
+    </li>
+    <li class="why-choose-item">
+      <button class="choose-toggler">
+        <span class="icon">
+          <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fa9000" fill-opacity=".85"/><polygon points="13,10 25,16 13,22" fill="#fff"/></svg>
+        </span>
+        <span>Expert Engineering Team</span>
+      </button>
+      <div class="choose-content">
+        With a skilled and experienced team of engineers, we provide meticulous attention to detail and precision in our reverse engineering efforts.
+      </div>
+    </li>
+    <li class="why-choose-item">
+      <button class="choose-toggler">
+        <span class="icon">
+          <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fa9000" fill-opacity=".85"/><polygon points="13,10 25,16 13,22" fill="#fff"/></svg>
+        </span>
+        <span>Cost-Effective Solutions</span>
+      </button>
+      <div class="choose-content">
+        Reverse engineering allows for cost-efficient product improvements and modifications, saving time and resources compared to creating entirely new designs.
+      </div>
+    </li>
+    <li class="why-choose-item">
+      <button class="choose-toggler">
+        <span class="icon">
+          <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fa9000" fill-opacity=".85"/><polygon points="13,10 25,16 13,22" fill="#fff"/></svg>
+        </span>
+        <span>Competitive Edge</span>
+      </button>
+      <div class="choose-content">
+        Stay ahead in the market by leveraging our cutting-edge reverse engineering solutions to optimize your products and outperform competitors.
+      </div>
+    </li>
+    <li class="why-choose-item">
+      <button class="choose-toggler">
+        <span class="icon">
+          <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fa9000" fill-opacity=".85"/><polygon points="13,10 25,16 13,22" fill="#fff"/></svg>
+        </span>
+        <span>Customer Satisfaction</span>
+      </button>
+      <div class="choose-content">
+        We are committed to understanding your specific goals and delivering solutions that exceed your expectations, ensuring utmost customer satisfaction.
+      </div>
+    </li>
+  </ul>
+</section>
+
+
+<script>
+  document.querySelectorAll('.choose-toggler').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Toggle "active" class on its parent <li>
+      this.parentElement.classList.toggle('active');
+    });
+  });
+</script>
+
+
+
+
+<section class="corporate-training-section">
+  <div class="training-watermark">Galexon</div>
+  <div class="training-header-orange">GALEXON</div>
+  <h2 class="training-main-title">Corporate Training</h2>
+  <div class="training-flex-row">
+    <div class="training-img-side">
+      <img src="images/corparate-training-1.jpg" alt="Corporate Training Example" />
+    </div>
+    <div class="training-text-side">
+      <h3>
+        Elevate Your Team's Expertise<br>
+        with Our Corporate Training<br>
+        in Mechanical Design and<br>
+        Robotic Automation
+      </h3>
+    </div>
+  </div>
+</section>
+
+<style>
+.corporate-training-section {
+  background: #cdffe0;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+  box-sizing: border-box;
+}
+.training-watermark {
+  position: absolute;
+  left: 50%;
+  top: 56px;
+  transform: translateX(-50%);
+  font-size: 7vw;
+  font-weight: 900;
+  color: #89ccb6;
+  opacity: 0.11;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -6px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.training-header-orange {
+  display: block;
+  color: #fa9000;
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  z-index: 2;
+  position: relative;
+  margin-bottom: 10px;
+  margin-top: 18px;
+}
+.training-main-title {
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #23262f;
+  letter-spacing: 0.01em;
+  margin: 0 0 30px 0;
+  z-index: 2;
+  position: relative;
+}
+.training-flex-row {
+  display: flex;
+  align-items: stretch;
+  gap: 44px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+  width: 100%;
+}
+.training-img-side {
+  flex: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.training-img-side img {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.12);
+  background: #fff;
+  display: block;
+}
+.training-text-side {
+  flex: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+}
+.training-text-side h3 {
+  color: #fa9000;
+  font-size: 2.15rem;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.19;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px #fff6 !important;
+}
+@media (max-width: 950px) {
+  .training-main-title { font-size: 2.1rem; }
+  .training-flex-row { flex-direction: column; gap: 24px; }
+  .training-img-side, .training-text-side { width: 100%; }
+  .training-img-side img { max-width: 98vw; }
+  .training-text-side h3 { font-size: 1.25rem; }
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+</style>
+
+
+<section class="training-features-section">
+  <div class="training-features-grid">
+    <div class="training-feature-box">
+      <span class="training-feature-icon">
+        <!-- Mechanical Design (Hand and Gear) SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <circle cx="19" cy="19" r="16" fill="#fffbea" stroke="#fa9000"/>
+          <path d="M24 22a3 3 0 1 1-6 0h-3a2 2 0 0 1-2-2v-2.5a1.5 1.5 0 1 1 3 0V20h2v-3a2 2 0 1 1 4 0v3h2.5a1 1 0 1 1 0 2H24z"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Mechanical Design Excellence</h3>
+        <p>Our training covers a wide spectrum of mechanical design principles, from foundational concepts to advanced techniques. Your team will gain proficiency in CAD software, design validation, and optimization, ensuring they can create innovative and efficient mechanical solutions.</p>
+      </div>
+    </div>
+    <div class="training-feature-box">
+      <span class="training-feature-icon">
+        <!-- Robotic Arm SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="9" y="13" width="20" height="12" rx="6" fill="#fffbea" stroke="#fa9000"/>
+          <path d="M19 23 l5-7M19 23 l-5-7" />
+          <circle cx="19" cy="23" r="2.2"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Robotic Automation Mastery</h3>
+        <p>Unlock the potential of robotic automation with our training that spans from understanding robot operation to programming and integration. Your team will be well-versed in harnessing automation to streamline processes and enhance productivity.</p>
+      </div>
+    </div>
+    <div class="training-feature-box">
+      <span class="training-feature-icon">
+        <!-- Curriculum/Checklist SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="10" y="8" width="18" height="22" rx="4" fill="#fffbea" stroke="#fa9000"/>
+          <path d="M14 15l3 3 7-7"/>
+          <rect x="14" y="20" width="10" height="2" rx="1"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Tailored Curriculum</h3>
+        <p>We understand that each industry has unique requirements. Our training is customizable to address the specific challenges and goals of your organization, ensuring maximum relevance and applicability.</p>
+      </div>
+    </div>
+    <div class="training-feature-box">
+      <span class="training-feature-icon">
+        <!-- Hands-on/Lightbulb Book SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="10" y="12" width="18" height="16" rx="4" fill="#fffbea" stroke="#fa9000"/>
+          <path d="M14 25v-7h10v7"/>
+          <circle cx="19" cy="16.5" r="2"/>
+          <path d="M18 28h2"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Hands-on Learning</h3>
+        <p>Theory is important, but practical experience is invaluable. Through hands-on exercises and real-world projects, your team will gain the practical skills needed to implement solutions effectively.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.training-features-section {
+  background: #cdffe0;
+  padding: 46px 0 60px 0;    /* remove left/right padding */
+}
+.training-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  width: 100%;
+  margin: 0 auto;
+  /* Remove max-width */
+  /* Remove or set to 0 any extra padding */
+}
+
+.training-features-section {
+  background: #cdffe0;
+  padding: 46px 20px 60px 20px;   /* minimal left/right padding */
+}
+
+.training-feature-box {
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(36,180,210,0.11);
+  padding: 28px 30px 22px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: box-shadow 0.18s;
+}
+.training-feature-icon svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.training-feature-box h3 {
+  font-size: 1.33rem;
+  font-weight: 700;
+  margin: 0 0 9px 0;
+  color: #23262e;
+}
+.training-feature-box p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #575757;
+}
+@media (max-width: 900px) {
+  .training-features-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .training-feature-box {
+    padding: 17px 13px;
+  }
+}
+</style>
+
+<section class="training-benefits-section">
+  <div class="training-benefits-grid">
+    <div class="training-benefit-box">
+      <span class="training-benefit-icon">
+        <!-- Instructor/Teaching Icon SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="10" y="10" width="18" height="14" rx="2" fill="#fffbea" stroke="#fa9000"/>
+          <circle cx="15" cy="27" r="2.1"/>
+          <path d="M15 27v-4.5l3-1.5 3 1.5V27"/>
+          <rect x="21" y="13" width="5" height="3" rx="1"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Experienced Instructors</h3>
+        <p>Our instructors are seasoned experts in Mechanical Design and Robotic Automation. They bring real-world insights and industry knowledge to the training, providing a comprehensive learning experience.</p>
+      </div>
+    </div>
+    <div class="training-benefit-box">
+      <span class="training-benefit-icon">
+        <!-- Cutting-edge/Drill Technology SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="10" y="20" width="18" height="5" rx="2" fill="#fffbea" stroke="#fa9000"/>
+          <rect x="17" y="10" width="4" height="10" rx="1"/>
+          <path d="M17 13h4"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Cutting-edge Technology</h3>
+        <p>Stay at the forefront of industry trends with exposure to the latest tools, software, and technologies in both Mechanical Design and Robotic Automation.</p>
+      </div>
+    </div>
+    <div class="training-benefit-box">
+      <span class="training-benefit-icon">
+        <!-- Speedometer/Team Performance SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <ellipse cx="19" cy="23" rx="8" ry="5.5" fill="#fffbea" stroke="#fa9000"/>
+          <path d="M19 23l4-4"/>
+          <circle cx="19" cy="23" r="1"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Enhanced Team Performance</h3>
+        <p>Empower your team to work more efficiently, innovate effectively, and contribute to the growth of your organization by harnessing the power of advanced mechanical design and automation techniques.</p>
+      </div>
+    </div>
+    <div class="training-benefit-box">
+      <span class="training-benefit-icon">
+        <!-- Trophy/Competitiveness SVG -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fa9000" stroke-width="2">
+          <rect x="11" y="13" width="16" height="8" rx="3" fill="#fffbea" stroke="#fa9000"/>
+          <path d="M19 21v4M16 25h6"/>
+          <path d="M14 19l3-2 3 2"/>
+        </svg>
+      </span>
+      <div>
+        <h3>Increased Competitiveness</h3>
+        <p>Equip your organization with a competitive edge. Well-trained teams can drive innovation, optimize processes, and adapt swiftly to industry changes.</p>
+      </div>
+    </div>
+  </div>
+
+  <p>
+    Embrace the future of New Product Development with Galexon Engineering Industries. Let's collaborate to bring your ideas to life and revolutionize your industry. Contact us today to embark on a journey of innovation and success!
+  </p>
+</section>
+
+
+
+<style>
+.training-benefits-section {
+  background: #cdffe0;
+  padding: 46px 18px 60px 18px;
+}
+.training-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 34px;
+  width: 100%;
+  margin: 0;
+}
+.training-benefit-box {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(36,180,210,0.11);
+  padding: 28px 30px 22px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.training-benefit-icon svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.training-benefit-box h3 {
+  font-size: 1.33rem;
+  font-weight: 700;
+  margin: 0 0 9px 0;
+  color: #23262e;
+}
+.training-benefit-box p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #575757;
+}
+@media (max-width: 900px) {
+  .training-benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .training-benefit-box {
+    padding: 17px 13px;
+  }
+}
+</style>
+
+
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-wave-bg">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:54px;">
+        <path fill="#212c46" fill-opacity="1" d="M0,35 C480,75 960,0 1440,40 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+    <div class="footer-content">
+      <div class="footer-columns">
+        <div>
+          <h3>Pan India Sales &amp; Service Support</h3>
+          <ul>
+            <li>Kerala</li>
+            <li>Delhi</li>
+            <li>Hyderabad</li>
+            <li>Gujarat</li>
+            <li>Visakapatnam</li>
+            <li>Pune</li>
+          </ul>
+          <h3>Our Associate Partner</h3>
+          <img src="images/Adhesiomatic1-2048x539.png" alt="Adhesiomatic logo" style="width:170px; margin-bottom:18px;">
+          <h3>Our Branch Offices in India</h3>
+          <div class="branch-offices-group">
+            <div>
+              <strong>Chennai Office</strong>
+              <div>No. 12 Saiva Muthaiya Street, Parrys, Chennai - 600 001.</div>
+            </div>
+            <div>
+              <strong>Bangalore Office</strong>
+              <div>Plot No -173, Near Karnataka Bank, Bommasandra Industrial Area, Bengaluru - 560 099.</div>
+              <div class="branch-offices-group">
+            <div>
+              <strong>Punjab Office</strong>
+              <div>Street No. 3, 2nd Floor Krishna Complex, GTB Nagar Complex, Near Veer Palace, Chandigarh Road, Mundian Kalan, Ludhiana - 141 015.</div>
+            </div>
+            <div>
+              <strong>Mumbai Office</strong>
+              <div>No.200E NTTC Industrial Area, MIDC, Thane - Belapur Road, Kopar Khairane, Navi Mumbai, Maharashtra - 400 705.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p><strong>Industrial Design &amp; Mgf. Solution</strong><br>
+          +91 7200046755 / +91 8056999120<br>
+          info@galexon.com</p>
+          <p><strong>For Robotic Automation</strong><br>
+          +91 9986999120 / +91 7200059256<br>
+          projects@galexonrobotics.com</p>
+          
+          <h3>Just Reach Us</h3>
+          <p><strong>Corporate Office</strong><br>
+          7/50-12-2, Opposite to Corporate Office,<br>
+          Keeranatham, Saravanampatti, Coimbatore - 641035, Tamil Nadu.</p>
+          <p><strong>Manufacturing</strong><br>
+          7/50-12-4, Opposite to Corporate Office, Kallukuli, Keeranatham, Saravanampatti, Coimbatore - 641035, Tamil Nadu.</p>
+          <h3>Worldwide Offices</h3>
+          <p>UAE (Dubai) | Ireland (Dublin)</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/GalexonEngineeringIndustries/" target="_blank" aria-label="Facebook">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <path d="M18.66 16.04h-1.46v6.1h-2.46v-6.1h-1v-2.05h1v-1.19c0-1.4.66-2.23 2.56-2.23h1.55v2.03h-.96c-.32 0-.57.26-.57.58v.81h1.8l-.24 2.05z" fill="#fff"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/galexon-robotics/" target="_blank" aria-label="LinkedIn">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <path d="M23.33 23.06h-2.42v-3.25c0-.78-.28-1.32-.99-1.32-.54 0-.87.36-1.01.71-.05.13-.06.31-.06.49v3.37h-2.42s.03-5.47 0-6.05h2.42v.86c.18-.28.51-.67 1.24-.67 1.08 0 1.89.7 1.89 2.21v3.65zM11.17 15.22c-.83 0-1.37.54-1.37 1.25 0 .7.52 1.25 1.34 1.25h.01c.85 0 1.37-.55 1.37-1.25-.02-.71-.53-1.25-1.35-1.25zm-1.21 7.84H12.4v-6.05h-2.44v6.05z" fill="#fff"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/galexon_robotics/" target="_blank" aria-label="Instagram">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <rect x="10" y="10" width="12" height="12" rx="4" stroke="#fff" stroke-width="2"/>
+                <circle cx="16" cy="16" r="3" stroke="#fff" stroke-width="2"/>
+                <circle cx="21.5" cy="11.5" r="1" fill="#fff"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/@galexonengineeringindustries" target="_blank" aria-label="YouTube">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <rect x="11" y="13" width="10" height="6" rx="2.5" fill="#fff"/>
+                <polygon points="16,15 19,16.5 16,18" fill="#fa8600"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2025 Galexon. All Rights Reserved.</div>
+    </div>
+  </footer>
+    <script src="script.js"></script>
+</body>
+</html>

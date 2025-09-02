@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - Galexon Robotics</title>
+
+
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <img src="images/Galexon Logo.png" alt="Galexon Group of Companies" />
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" fill="none">
+            <path d="M11 13.5c1.5 5.5 5.5 9.5 11 11l2.5-2.5c.5-.5 1.1-.7 1.7-.5 1 .3 2.1.5 3.1.5.8 0 1.2.4 1.2 1.2V29c0 1.1-.9 2-2 2C14.6 31 7 23.4 7 14c0-1.1.9-2 2-2h3.5c.8 0 1.2.4 1.2 1.2 0 1 .2 2.1.5 3.1.1.6 0 1.2-.5 1.7l-2.5 2.5Z" stroke="#14adee" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="contact-text">
+          <span>Call Us Now:</span>
+          <a href="tel:+917200046755">+91 7200046755</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" fill="none">
+            <rect x="4" y="6" width="16" height="12" rx="2" stroke="#14adee" stroke-width="2"/>
+            <path d="M4 9l8 4 8-4" stroke="#14adee" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="contact-text">
+          <span>Send Mail Us:</span>
+          <a href="mailto:info@galexon.com">info@galexon.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-buttons">
+      <a href="contact.html" class="btn-quote">Get a Quote</a>
+      <a href="images/Galexon-Robotics-broucher.pdf" class="btn-brochure">Download Brochure</a>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-container">
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" >About Us</a></li>
+      <li class="has-dropdown">
+        <a href="#">
+          Services
+          <span class="dropdown-arrow">▾</span>
+        </a>
+        
+             <ul class="dropdown-menu">
+          <li class="has-submenu">
+            <a href="galexon-engineering.html" class="dropdown-item">
+              Galexon Engineering Industries
+              <span class="submenu-arrow"></span>
+            </a>
+            <ul class="submenu">
+              <li><a href="dropdown menu.html">New Product Development</a></li>
+              <li><a href="dropdown menu.html">Reverse Engineering</a></li>
+              <li><a href="dropdown menu.html">Corporate Training</a></li>
+              
+            </ul>
+          </li>
+          <li class="has-submenu">
+  <a href="#">Galexon Robotics</a>
+  <ul class="submenu">
+    <li><a href="galexon robotics.html">Robotic Welding Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Tending Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Material Handling Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Spray Painting Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Assembly line Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Glue Dispensing Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Vision cobots for inspection</a></li>
+    <li><a href="galexon robotics.html">Industry Robots and PLC Programming</a></li>
+  </ul>
+</li>
+
+          <li><a href="mechanical-training.html" class="dropdown-item">Mechanical Industrial Training</a></li>
+        </ul>
+      </li>
+      <li><a href="products.html">Our Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      
+    </ul>
+  </div>
+</nav>
+
+
+<style>
+  /* Basic nav styling */
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: #fff;
+}
+.nav-menu > li {
+  position: relative;
+}
+.nav-menu a {
+  padding: 12px 20px;
+  display: block;
+  font-weight: 600;
+  color: #23262e;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-menu a:hover,
+.nav-menu .active {
+  color: #fa9000;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(36, 180, 210, 0.11);
+  border-radius: 12px;
+  min-width: 230px;
+  position: absolute;
+  top: 44px;
+  left: 0;
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+}
+
+
+/* Dropdown item */
+.dropdown-menu li {
+  width: 100%;
+  position: relative;
+}
+.dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  color: #23262e;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dropdown-item:hover, .dropdown-item:focus,
+.dropdown-menu li a:hover, .dropdown-menu li a:focus {
+  background: #eaf6fa;
+  color: #fa9000;
+  border-radius: 7px;
+}
+
+/* Submenu */
+.submenu {
+  list-style: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: #fff;
+  min-width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.11);
+  padding: 8px 0;
+  display: none;
+  flex-direction: column;
+  z-index: 100;
+}
+
+
+/* Arrows */
+.dropdown-arrow,
+.submenu-arrow {
+  font-size: 0.8em;
+  margin-left: 8px;
+  color: #fa9000;
+  user-select: none;
+}
+
+</style>
+
+
+
+<!-- Sub Header / Hero Bar -->
+<div class="sub-header" style="background:#5b6169;padding:60px 0 40px 0;text-align:center;position:relative;color:#eee;">
+  <h1 style="font-size:3.2rem;font-weight:700;letter-spacing:.5px;margin-bottom:15px;z-index:2;position:relative;">Contact</h1>
+  
+  <div class="breadcrumb">
+    <a href="index.html">HOME</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">CONTACT</span>
+  </div>
+  
+  <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);font-size:8rem;color:#163c62;font-weight:900;opacity:0.09;user-select:none;pointer-events:none;letter-spacing:-9px;z-index:1;">
+    Galexon
+  </div>
+</div>
+
+  </div>
+
+<div class="contact-main-container">
+  <!-- Contact Form -->
+  <div class="contact-form-card">
+    <form>
+      <label for="name">Name <span>*</span></label>
+      <input type="text" id="name" name="name" placeholder="Enter Your Name" required>
+
+      <label for="phone">Phone Number <span>*</span></label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter Your Phone Number" required>
+
+      <label for="email">Email <span>*</span></label>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject" placeholder="Your Subject">
+
+      <label for="message">Comment or Message</label>
+      <textarea id="message" name="message" placeholder="Your Message"></textarea>
+
+      <button type="submit" class="contact-submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <!-- Contact Info and Quick Actions -->
+  <div class="contact-info-card">
+    <div class="contact-header">
+      <span class="highlight">Contact Info to</span>
+      <h2>Reach Our Expert Team</h2>
+      <p>Send a message through given form, if your enquiry is time sensitive please use below contact details.</p>
+    </div>
+
+    <h3>For Robotic Automation</h3>
+    <div class="contact-cards-row">
+      <div class="orange-contact-card">
+        <div class="icon">
+          <!-- Phone Icon SVG -->
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="white" stroke-width="1.5"/>
+            <circle cx="21" cy="21" r="19" stroke="white" stroke-dasharray="3 2" stroke-width="1"/>
+            <path d="M14.5 17.5c1.4 5 5.1 8.7 10.1 10.1l2  -2c.36 -.36 .92 -.44 1.36 -.24a19.4 19.4 0 0 0 3.5 .62c.5 0 .9 .4 .9 .9V29a1.89 1.89 0 0 1 -1.89 1.89C31.3 30.89 22.9 21.5 22.9 12a1.89 1.89 0 0 1 1.89 -1.89h0" stroke="white" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="title">Make a Call</div>
+        <div class="divider"></div>
+        <div class="details">
+          <div>+91 9986999120</div>
+          <div>+91 7200059256</div>
+        </div>
+      </div>
+
+      <div class="orange-contact-card">
+        <div class="icon">
+          <!-- Mail Icon SVG -->
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="white" stroke-width="1.5"/>
+            <circle cx="21" cy="21" r="19" stroke="white" stroke-dasharray="3 2" stroke-width="1"/>
+            <rect x="11" y="16" width="20" height="10" rx="2" stroke="white" stroke-width="1.5"/>
+            <path d="M11 16l10 7 10 -7" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="title">Send a Mail</div>
+        <div class="divider"></div>
+        <div class="details">
+          <div>projects@galexonrobotics.com</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>For Mechanical Design Services</h3>
+    <div class="contact-cards-row">
+      <div class="orange-contact-card">
+        <div class="icon">
+          <!-- Phone Icon SVG (reuse or new) -->
+          <svg width="40" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="white" stroke-width="1.5"/>
+            <circle cx="21" cy="21" r="19" stroke="white" stroke-dasharray="3 2" stroke-width="1"/>
+            <path d="M14.5 17.5c1.4 5 5.1 8.7 10.1 10.1l2 -2c.36 -.36 .92 -.44 1.36 -.24a19.4 19.4 0 0 0 3.5 .62c.5 0 .9 .4 .9 .9V29a1.89 1.89 0 0 1 -1.89 1.89C31.3 30.89 22.9 21.5 22.9 12a1.89 1.89 0 0 1 1.89 -1.89h0" stroke="white" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="title">Make a Call</div>
+        <div class="divider"></div>
+        <div class="details">
+          <div>+91 7200046755</div>
+          <div>+91 8056999120</div>
+        </div>
+      </div>
+
+      <div class="orange-contact-card">
+        <div class="icon">
+          <!-- Mail Icon SVG (reuse or new) -->
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="white" stroke-width="1.5"/>
+            <circle cx="21" cy="21" r="19" stroke="white" stroke-dasharray="3 2" stroke-width="1"/>
+            <rect x="11" y="16" width="20" height="10" rx="2" stroke="white" stroke-width="1.5"/>
+            <path d="M11 16l10 7 10 -7" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="title">Send a Mail</div>
+        <div class="divider"></div>
+        <div class="details">
+          <div>info@galexonrobotics.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <div class="contact-details">
+        <h2>Reach Us</h2>
+        <p>📍 12/25, Saiva Muthiah St, Thiruvalur Nagar, Chennai – 600001</p>
+        <p>📞 +91 72000 46755 / +91 80569 99120</p>
+        <p>✉️ info@galexon.com</p>
+      </div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.945814820566!2d80.28652007330606!3d13.102619211995775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526f4320ff931b%3A0x40d963a19008c0ec!2s12%2F25%2C%20Saiva%20Muthiah%20St%2C%20Thiruvalluvar%20Nagar%2C%20Poonga%2C%20Chennai%2C%20Tamil%20Nadu%20600001!5e0!3m2!1sen!2sin!4v1755074862870!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-wave-bg">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:54px;">
+        <path fill="#212c46" fill-opacity="1" d="M0,35 C480,75 960,0 1440,40 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+    <div class="footer-content">
+      <div class="footer-columns">
+        <div>
+          <h3>Pan India Sales &amp; Service Support</h3>
+          <ul>
+            <li>Kerala</li>
+            <li>Delhi</li>
+            <li>Hyderabad</li>
+            <li>Gujarat</li>
+            <li>Visakapatnam</li>
+            <li>Pune</li>
+          </ul>
+          <h3>Our Associate Partner</h3>
+          <img src="images/Adhesiomatic1-2048x539.png" alt="Adhesiomatic logo" style="width:170px; margin-bottom:18px;">
+          <h3>Our Branch Offices in India</h3>
+          <div class="branch-offices-group">
+            <div>
+              <strong>Chennai Office</strong>
+              <div>No. 12 Saiva Muthaiya Street, Parrys, Chennai - 600 001.</div>
+            </div>
+            <div>
+              <strong>Bangalore Office</strong>
+              <div>Plot No -173, Near Karnataka Bank, Bommasandra Industrial Area, Bengaluru - 560 099.</div>
+            </div>
+            <div>
+              <strong>Punjab Office</strong>
+              <div>Street No. 3, 2nd Floor Krishna Complex, GTB Nagar Complex, Near Veer Palace, Chandigarh Road, Mundian Kalan, Ludhiana - 141 015.</div>
+            </div>
+            <div>
+              <strong>Mumbai Office</strong>
+              <div>No.200E NTTC Industrial Area, MIDC, Thane - Belapur Road, Kopar Khairane, Navi Mumbai, Maharashtra - 400 705.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p><strong>Industrial Design &amp; Mgf. Solution</strong><br>
+          +91 7200046755 / +91 8056999120<br>
+          info@galexon.com</p>
+          <p><strong>For Robotic Automation</strong><br>
+          +91 9986999120 / +91 7200059256<br>
+          projects@galexonrobotics.com</p>
+          
+          <h3>Just Reach Us</h3>
+          <p><strong>Corporate Office</strong><br>
+          7/50-12-2, Opposite to Corporate Office,<br>
+          Keeranatham, Saravanampatti, Coimbatore - 641035, Tamil Nadu.</p>
+          <p><strong>Manufacturing</strong><br>
+          7/50-12-4, Opposite to Corporate Office, Kallukuli, Keeranatham, Saravanampatti, Coimbatore - 641035, Tamil Nadu.</p>
+          <h3>Worldwide Offices</h3>
+          <p>UAE (Dubai) | Ireland (Dublin)</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/GalexonEngineeringIndustries/" target="_blank">
+              <img src="images/facebook.jpeg" alt="Facebook">
+            </a>
+            <a href="https://www.linkedin.com/company/galexon-robotics/" target="_blank">
+              <img src="images/linkedin.png" alt="LinkedIn">
+            </a>
+            <a href="https://www.instagram.com/galexon_robotics/" target="_blank">
+              <img src="images/instagram.jpeg" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/@galexonengineeringindustries" target="_blank">
+              <img src="images/youtube.png" alt="YouTube">
+            </a>
+          </div>
+        </div>
+      </div>
+      
+        <p>&copy; 2025 Galexon. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+    <script src="script.js"></script>
+
+
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Services Dropdown
+  document.querySelectorAll('.has-dropdown > a').forEach(function(servicesLink){
+    servicesLink.addEventListener('click', function(e){
+      e.preventDefault();
+      // Close all other dropdowns
+      document.querySelectorAll('.dropdown-menu').forEach(function(d){
+        if(d !== servicesLink.nextElementSibling) d.style.display = 'none';
+      });
+      // Toggle current dropdown
+      var menu = servicesLink.nextElementSibling;
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    });
+  });
+  // Close dropdown if clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.has-dropdown')) {
+      document.querySelectorAll('.dropdown-menu').forEach(function(d){
+        d.style.display = 'none';
+      });
+    }
+  });
+
+  // Submenu: click-to-toggle inside dropdown  
+  document.querySelectorAll('.has-submenu > a').forEach(function(submenuLink){
+    submenuLink.addEventListener('click', function(e){
+      // You can allow navigation on submenu parent or prevent if it should only open submenu
+      if (submenuLink.nextElementSibling && submenuLink.nextElementSibling.classList.contains('submenu')) {
+        e.preventDefault();
+        // Close all other submenus
+        document.querySelectorAll('.submenu').forEach(function(s){
+          if(s !== submenuLink.nextElementSibling) s.style.display = 'none';
+        });
+        // Toggle current submenu
+        var submenu = submenuLink.nextElementSibling;
+        submenu.style.display = (submenu.style.display === 'flex') ? 'none' : 'flex';
+      } 
+    });
+  });
+  // Close submenu if clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.has-submenu')) {
+      document.querySelectorAll('.submenu').forEach(function(s){
+        s.style.display = 'none';
+      });
+    }
+  });
+
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

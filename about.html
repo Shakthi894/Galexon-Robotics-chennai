@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Galexon</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Base and Reset */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      color: #253858;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f7fa;
+    }
+
+    .header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 16px 36px 16px 26px;
+  box-shadow: 0 2px 12px rgba(50,60,70,0.06);
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.header-logo img {
+  height: 54px;
+}
+.header-contact-info {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+.header-contact-info > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.06rem;
+}
+.header-contact-label {
+  font-weight: 600;
+  margin-left: 5px;
+}
+.header-contact-value {
+  font-weight: 400;
+  color: #212c46;
+}
+.header-actions {
+  display: flex;
+  gap: 20px;
+}
+.btn-quote {
+  background: #fa8600;
+  color: #fff;
+  border: none;
+  font-size: 1.13rem;
+  padding: 10px 20px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.navbar-box {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(40,48,65,0.10);
+  border-radius: 13px;
+  margin: -26px auto 24px auto;
+  max-width: 1250px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.navbar-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.navbar-list ul {
+  display: flex;
+  gap: 44px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-list a {
+  color: #232c3a;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.17rem;
+  padding: 20px 0;
+  transition: color 0.20s, border-bottom 0.18s;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-list a.active,
+.navbar-list a:hover {
+  color: #14adee;
+  border-bottom: 2.5px solid #14adee;
+}
+
+/* Services Dropdown Styles */
+.services {
+  position: relative;
+}
+
+.services-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  min-width: 280px;
+  box-shadow: 0 8px 24px rgba(40,40,70,0.12);
+  border-radius: 8px;
+  padding: 8px 0;
+  z-index: 1000;
+}
+
+.services:hover .services-content {
+  display: block;
+}
+
+.services-content a {
+  display: block;
+  padding: 12px 20px;
+  color: #253858;
+  font-size: 1rem;
+  border-bottom: none !important;
+  transition: all 0.3s ease;
+}
+
+.services-content a:hover {
+  background: #f5f5f5;
+  color: #fa8600;
+  border-bottom: none !important;
+}
+
+.nav-brochure-btn {
+  background: #fff;
+  color: #fa8600;
+  border: 2px solid #fa8600;
+  font-weight: 700;
+  font-size: 1.07rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  margin-left: 36px;
+  transition: background 0.18s, color 0.18s, border 0.18s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-brochure-btn:hover {
+  background: #fa8600;
+  color: #fff;
+  border: 2px solid #fa8600;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .navbar-box { max-width: 96vw; }
+  .navbar-list ul { gap: 17px; }
+  .nav-brochure-btn { margin-left: 12px; }
+}
+@media (max-width: 700px) {
+  .navbar-list {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 4px;
+  }
+  .navbar-list ul {
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+  .nav-brochure-btn {
+    margin: 17px auto 10px auto;
+    align-self: center;
+  }
+}
+
+    /* Hamburger - hidden on desktop */
+    .hamburger {
+      display: none;
+    }
+
+    /* About Hero Section */
+    .aboutus-section {
+      padding: 54px 0 40px 0;
+      background: #fff;
+      min-height: 570px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 54px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .aboutus-image {
+      position: relative;
+      flex: 0 0 440px;
+    }
+    .aboutus-image img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 2px 18px rgba(80,110,170,0.1);
+      display: block;
+    }
+    .experience-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: #11b5e4;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 7px;
+      font-size: 1.13rem;
+      padding: 9px 22px 7px 22px;
+      box-shadow: 0 2px 10px rgba(10,33,70,0.1);
+      z-index: 2;
+    }
+    .aboutus-content {
+      flex: 1 1 390px;
+      position: relative;
+    }
+    .aboutus-label {
+      color: #fa8600;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
+      display: block;
+    }
+    .aboutus-content h1 {
+      font-size: 2.45rem;
+      font-weight: 800;
+      color: #23232e;
+      margin: 0 0 18px 0;
+      line-height: 1.16;
+      letter-spacing: 0.2px;
+      position: relative;
+      z-index: 2;
+    }
+    .aboutus-content p {
+      font-size: 1.15rem;
+      color: #282846;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Mission & Vision Section */
+    .about-mv-section {
+      background: #fff;
+      padding: 40px 0 25px 0;
+      max-width: 1150px;
+      margin: 0 auto 40px auto;
+      display: flex;
+      gap: 42px;
+      align-items: flex-start;
+      flex-wrap: nowrap;
+    }
+    .about-mv-media {
+      flex: 0 0 320px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(70,110,170,0.08);
+      height: 210px;
+      width: 320px;
+    }
+    .about-mv-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+    }
+    .about-mv-playbtn {
+      position: absolute;
+      right: 22px;
+      bottom: 16px;
+      z-index: 2;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: 0 6px 18px rgba(250,134,0,0.08);
+    }
+    .about-mv-cards {
+      display: flex;
+      flex: 1 1 0;
+      gap: 48px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      min-width: 240px;
+      max-width: 820px;
+    }
+    .about-mv-card {
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+      min-width: 190px;
+      flex: 1 1 1px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .about-mv-icon {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .about-mv-card h3 {
+      font-size: 1.18rem;
+      color: #232142;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+    .about-mv-card p {
+      color: #44495a;
+      font-size: 1.001rem;
+      line-height: 1.6;
+      margin: 0 0 2px 0;
+    }
+
+    /* Our Expertise */
+    .expertise-section {
+      background: #fff;
+      padding: 42px 0 40px 0;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .expertise-title {
+      font-size: 3rem;
+      color: #232436;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 38px;
+    }
+    .expertise-cards {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .expertise-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(33,33,70,0.06);
+      padding: 35px 29px 29px 29px;
+      flex: 1 1 320px;
+      min-width: 280px;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 22px;
+      position: relative;
+      transition: background 0.25s, color 0.25s;
+    }
+    .expertise-icon-num {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .expertise-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+    .expertise-num {
+      font-size: 2.4rem;
+      color: #f5f7fa;
+      font-weight: 900;
+      opacity: 1;
+      position: absolute;
+      right: 28px;
+      top: 24px;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity .25s;
+    }
+    .expertise-card:hover {
+      background: #14adee;
+      color: #fff;
+    }
+    .expertise-card:hover h3,
+    .expertise-card:hover p {
+      color: #fff;
+    }
+    .expertise-card:hover .expertise-icon svg,
+    .expertise-card:hover .expertise-icon svg * {
+      stroke: #fff !important;
+      fill: transparent !important;
+    }
+    .expertise-card:hover .expertise-num {
+      opacity: 0;
+    }
+    .expertise-card h3 {
+      font-size: 1.45rem;
+      color: #232232;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .expertise-card p {
+      color: #42495a;
+      font-size: 1.08rem;
+      margin-bottom: 0;
+      line-height: 1.7;
+    }
+
+    /* Why Choose Us */
+    .whychoose-section {
+      background: #fff;
+      padding: 42px 0 50px 0;
+      max-width: 1150px;
+      margin: 0 auto 50px auto;
+    }
+    .whychoose-top {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+    .whychoose-top span {
+      color: #fa8600;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1.25rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .whychoose-title {
+      font-size: 2.8rem;
+      color: #232436;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+    .whychoose-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .whychoose-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(33,33,70,0.06);
+      padding: 36px 24px 30px 36px;
+      flex: 1 1 340px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .whychoose-icon {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .whychoose-card h3 {
+      font-size: 1.35rem;
+      color: #232436;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .whychoose-card p {
+      color: #42495a;
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Stats Wave Section */
+    .stats-wave-section {
+      background: #e8f1fc;
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+    }
+    .stats-wave-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px 0 30px 0;
+    }
+    .stats-cards {
+      display: flex;
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .stats-card {
+      border-radius: 19px;
+      width: 310px;
+      min-width: 220px;
+      text-align: center;
+      padding: 0 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      box-shadow: none;
+    }
+    .stats-icon {
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stats-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #232232;
+      line-height: 1.16;
+    }
+    .stats-num {
+      font-size: 2.3rem;
+      color: #fa8600;
+      font-weight: 700;
+    }
+    .stats-card p {
+      font-size: 1.03rem;
+      color: #303048;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 1000px) {
+      .stats-cards {
+        flex-direction: column;
+        gap: 22px;
+        justify-content: center;
+        align-items: center;
+        width: 96vw;
+        margin: 0 auto;
+      }
+      .stats-card {
+        width: 92vw;
+        min-width: unset;
+      }
+    }
+
+    /* Footer */
+    .main-footer {
+      background: #212c46;
+      color: #eaf3fb;
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      font-size: 1rem;
+    }
+    .footer-wave-bg svg {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      margin-bottom: -5px;
+    }
+    .footer-content {
+      background: url('images/footer-bg-pattern.png');
+      background-repeat: repeat;
+      background-size: 350px;
+      padding: 12px 0 14px 0;
+    }
+    .footer-columns {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 55px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 32px 18px 8px 18px;
+    }
+    .footer-columns > div {
+      flex: 1 1 320px;
+      min-width: 255px;
+      margin-bottom: 24px;
+    }
+    .footer-columns h3 {
+      color: #17b3f1;
+      margin-bottom: 8px;
+      font-size: 1.16rem;
+      font-weight: 700;
+    }
+    .footer-columns strong,
+    .footer-columns span {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.04em;
+    }
+    .footer-columns ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 13px 0;
+    }
+    .footer-columns li {
+      margin-bottom: 3px;
+      color: #eaf3fb;
+      opacity: 0.83;
+    }
+    .branch-offices-group {
+      margin-bottom: 14px;
+    }
+    .branch-offices-group > div {
+      margin-bottom: 9px;
+    }
+    .footer-social {
+      margin-top: 13px;
+      display: flex;
+      gap: 16px;
+    }
+    .footer-social a {
+      display: inline-flex;
+      background: #14adee;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s;
+    }
+    .footer-social a:hover {
+      background: #fa8600;
+    }
+    .footer-social img {
+      width: 22px;
+      height: 22px;
+      filter: brightness(0) invert(1);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding: 14px 0 10px 0;
+      font-size: 1rem;
+      color: #c2d0e0;
+      background: none;
+      border-top: 1px solid rgba(200,220,240,0.07);
+      margin-top: 8px;
+      opacity: 0.92;
+    }
+    @media (max-width: 950px) {
+      .footer-columns {
+        flex-direction: column;
+        gap: 18px;
+        padding: 22px 10px 8px 10px;
+      }
+      .footer-columns > div {
+        min-width: unset;
+        width: 95vw;
+      }
+    }
+
+    /* Footer Contact, Just Reach Us & Worldwide Offices */
+    .footer-contact-row {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+      max-width: 1100px;
+      margin: 38px auto 0 auto;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    .footer-contact-col {
+      flex: 1 1 230px;
+      min-width: 220px;
+      color: #e8eefa;
+      font-size: 1.08rem;
+    }
+    .footer-contact-title {
+      color: #18b4f2;
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 11px;
+    }
+    .footer-contact-col strong {
+      color: #fff;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .footer-social a svg {
+      width: 32px;
+      height: 32px;
+    }
+    .footer-social a:hover svg circle {
+      fill: #fa8600;
+    }
+    @media (max-width: 900px) {
+      .footer-contact-row {
+        flex-direction: column;
+        gap: 26px;
+        padding: 0 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <img src="images/Galexon Logo.png" alt="Galexon Group of Companies" />
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" fill="none">
+            <path d="M11 13.5c1.5 5.5 5.5 9.5 11 11l2.5-2.5c.5-.5 1.1-.7 1.7-.5 1 .3 2.1.5 3.1.5.8 0 1.2.4 1.2 1.2V29c0 1.1-.9 2-2 2C14.6 31 7 23.4 7 14c0-1.1.9-2 2-2h3.5c.8 0 1.2.4 1.2 1.2 0 1 .2 2.1.5 3.1.1.6 0 1.2-.5 1.7l-2.5 2.5Z" stroke="#14adee" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="contact-text">
+          <span>Call Us Now:</span>
+          <a href="tel:+917200046755">+91 7200046755</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="24" height="24" fill="none">
+            <rect x="4" y="6" width="16" height="12" rx="2" stroke="#14adee" stroke-width="2"/>
+            <path d="M4 9l8 4 8-4" stroke="#14adee" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="contact-text">
+          <span>Send Mail Us:</span>
+          <a href="mailto:info@galexon.com">info@galexon.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-buttons">
+      <a href="contact.html" class="btn-quote">Get a Quote</a>
+      <a href="images/Galexon-Robotics-broucher.pdf" class="btn-brochure">Download Brochure</a>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="nav-container">
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li class="has-dropdown">
+        <a href="#">
+          Services
+          <span class="dropdown-arrow">▾</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li class="has-submenu">
+            <a href="galexon-engineering.html" class="dropdown-item">
+              Galexon Engineering Industries
+              <span class="submenu-arrow"></span>
+            </a>
+            <ul class="submenu">
+              <li><a href="dropdown menu.html">New Product Development</a></li>
+              <li><a href="dropdown menu.html">Reverse Engineering</a></li>
+              <li><a href="dropdown menu.html">Corporate Training</a></li>
+              
+            </ul>
+          </li>
+          <li class="has-submenu">
+  <a href="#">Galexon Robotics</a>
+  <ul class="submenu">
+    <li><a href="galexon robotics.html">Robotic Welding Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Tending Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Material Handling Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Spray Painting Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Assembly line Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Glue Dispensing Robotic Automation</a></li>
+    <li><a href="galexon robotics.html">Machine Vision cobots for inspection</a></li>
+    <li><a href="galexon robotics.html">Industry Robots and PLC Programming</a></li>
+  </ul>
+</li>
+
+          <li><a href="mechanical-training.html" class="dropdown-item">Mechanical Industrial Training</a></li>
+          
+        </ul>
+      </li>
+      <li><a href="products.html">Our Products</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      
+      
+
+    </ul>
+  </div>
+</nav>
+
+
+<style>
+  /* Basic nav styling */
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: #fff;
+}
+.nav-menu > li {
+  position: relative;
+}
+.nav-menu a {
+  padding: 12px 20px;
+  display: block;
+  font-weight: 600;
+  color: #23262e;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-menu a:hover,
+.nav-menu .active {
+  color: #fa9000;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(36, 180, 210, 0.11);
+  border-radius: 12px;
+  min-width: 230px;
+  position: absolute;
+  top: 44px;
+  left: 0;
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+}
+
+
+/* Dropdown item */
+.dropdown-menu li {
+  width: 100%;
+  position: relative;
+}
+.dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  color: #23262e;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dropdown-item:hover, .dropdown-item:focus,
+.dropdown-menu li a:hover, .dropdown-menu li a:focus {
+  background: #eaf6fa;
+  color: #fa9000;
+  border-radius: 7px;
+}
+
+/* Submenu */
+.submenu {
+  list-style: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: #fff;
+  min-width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(36,180,210,0.11);
+  padding: 8px 0;
+  display: none;
+  flex-direction: column;
+  z-index: 100;
+}
+
+/* Arrows */
+.dropdown-arrow,
+.submenu-arrow {
+  font-size: 0.8em;
+  margin-left: 8px;
+  color: #fa9000;
+  user-select: none;
+}
+
+</style>
+
+
+
+<!--html starts here
+
+  <!-- About Hero Block -->
+  <section class="aboutus-section">
+    <div class="aboutus-image">
+      <img src="images/yaskawa robot.jpg" alt="YASKAWA Robot Automation" />
+      <div class="experience-badge">10+ Years Of experience</div>
+    </div>
+    <div class="aboutus-content">
+      <span class="aboutus-label">ABOUT US</span>
+      <h1>Welcome to our Robotics<br> Automation and Mechanical<br> Design Solutions Company!</h1>
+      <p>At Galexon, we are at the forefront of cutting-edge technology, specializing in providing comprehensive Robotics Automation and Mechanical Design Services. With a deep passion for innovation and a commitment to excellence, we strive to revolutionize industries by harnessing the power of Robotics and Automation.</p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision Section -->
+  <section class="about-mv-section">
+    <div class="about-mv-media">
+      <img src="images/iStock-183870399small.jpg" alt="Machine Design" />
+      <span class="about-mv-playbtn">
+        <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#fa8600"/>
+          <polygon points="19,15 35,24 19,33" fill="#fff"/>
+        </svg>
+      </span>
+    </div>
+    <div class="about-mv-cards">
+      <div class="about-mv-card">
+        <div class="about-mv-icon">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" fill="#faf6f4"/>
+            <path d="M33 25a9 9 0 1 1-9-9" stroke="#fa8600" stroke-width="2" fill="none"/>
+            <path d="M24 7v9l4 4" stroke="#fa8600" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <h3>Mission</h3>
+        <p>To be focus on developing a long-standing relationship with our clients and to become trusted providers.</p>
+      </div>
+      <div class="about-mv-card">
+        <div class="about-mv-icon">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" fill="#faf6f4"/>
+            <path d="M19 17h10" stroke="#fa8600" stroke-width="2"/>
+            <rect x="18" y="17" width="12" height="14" rx="6" stroke="#fa8600" stroke-width="2" fill="none"/>
+            <circle cx="24" cy="24" r="3" stroke="#fa8600" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <h3>Vision</h3>
+        <p>Passion towards globalizing our company. We strive for the success of our customers by introducing innovative ideas, concepts and designs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Expertise Section -->
+  <section class="expertise-section">
+    <h2 class="expertise-title">Our Expertise</h2>
+    <div class="expertise-cards">
+      <div class="expertise-card">
+        <div class="expertise-icon-num">
+          <span class="expertise-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#fa8600" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="15" cy="36" r="2.2"/>
+                <circle cx="33" cy="36" r="2.2"/>
+                <path d="M13 36H9c-1.7 0-3-1.3-3-3v-2c0-1.7 1.3-3 3-3h30c1.7 0 3 1.3 3 3v2c0 1.7-1.3 3-3 3h-4"/>
+                <path d="M17 36h14"/>
+                <circle cx="24" cy="14" r="7"/>
+                <path d="M22 11.8l1.6 2.2c.2.3.6.3.8 0l2.6-3.5"/>
+                <circle cx="24" cy="14" r="5"/>
+                <path d="M24 19.7V25"/>
+              </g>
+            </svg>
+          </span>
+          <span class="expertise-num">01</span>
+        </div>
+        <h3>Robotics Automation</h3>
+        <p>We excel in crafting state-of-the-art Robotic Solutions that streamline industrial processes, enhance productivity, and optimize efficiency. Whether it's welding, machine tending, pick and place, or any other automation requirement, we've got you covered. Our team of skilled engineers and technicians collaborates closely with clients to design, develop, and implement customized Robotic Systems tailored to your specific needs.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon-num">
+          <span class="expertise-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#fa8600" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="7" width="34" height="26" rx="4"/>
+                <path d="M22.5 14.5l3 2 6.2-5.8"/>
+                <circle cx="16" cy="20" r="3.7"/>
+                <circle cx="32" cy="26" r="2"/>
+                <circle cx="24" cy="22" r="2.8"/>
+              </g>
+            </svg>
+          </span>
+          <span class="expertise-num">02</span>
+        </div>
+        <h3>Mechanical Design Services</h3>
+        <p>In addition to Robotics Automation, our Mechanical Design Services are geared towards empowering your projects. We specialize in Machine Component Development, offering expert guidance and support throughout the entire design lifecycle. From conceptualization to prototyping and final production, we ensure that your ideas materialize into functional and reliable components.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon-num">
+          <span class="expertise-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#fa8600" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="24" r="16"/>
+                <path d="M24 16v10l8 5"/>
+              </g>
+            </svg>
+          </span>
+          <span class="expertise-num">03</span>
+        </div>
+        <h3>Reverse Engineering</h3>
+        <p>Unleashing the power of Reverse Engineering, we help you unlock the full potential of existing components or products. Our proficient team utilizes advanced tools and techniques to analyse, deconstruct, and recreate designs, enabling you to improve, replicate, or modify parts with precision and accuracy.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <style>
+    /* Initial state: hidden and slightly scaled down */
+.animate-zoom {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+/* Active state: visible and normal size */
+.animate-zoom.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+  </style>
+  <!-- Why Choose Us Section -->
+  <section class="whychoose-section">
+    <div class="whychoose-top">
+      <span>GALEXON</span>
+      <h2 class="whychoose-title">Why Choose Us</h2>
+    </div>
+    <div class="whychoose-cards">
+      <div class="whychoose-card">
+        <div class="whychoose-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#faf6f4"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 13h18v22H15z"/>
+          </svg>
+        </div>
+        <h3>Technical Expertise</h3>
+        <p>Our team comprises highly skilled professionals who possess in-depth knowledge and hands-on experience in the realm of robotics, automation, and design. This technical prowess allows us to deliver solutions that meet the highest standards of quality and efficiency.</p>
+      </div>
+      <div class="whychoose-card">
+        <div class="whychoose-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#faf6f4"/>
+            <circle cx="19" cy="19" r="9" stroke="#fa8600" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Customer-Centric Approach</h3>
+        <p>At Galexon, clients are at the heart of everything we do. We take the time to understand your unique challenges and objectives, working collaboratively to deliver tailored solutions that align perfectly with your requirements.</p>
+      </div>
+      <div class="whychoose-card">
+        <div class="whychoose-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#faf6f4"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 19v-6h5v6"/>
+          </svg>
+        </div>
+        <h3>Innovation and Customization</h3>
+        <p>We believe in pushing the boundaries of what's possible. Our company thrives on innovation, and we take pride in our ability to design and develop ground breaking solutions that solve complex problems in new and inventive ways.</p>
+      </div>
+      <div class="whychoose-card">
+        <div class="whychoose-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#faf6f4"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 22h18v17H15z"/>
+          </svg>
+        </div>
+        <h3>Quality Assurance</h3>
+        <p>Excellence is non-negotiable. We maintain stringent quality control measures at every step of the process to ensure that our deliverables are nothing short of exceptional. Each project undergoes thorough testing and validation before it reaches your doorstep.</p>
+      </div>
+      <div class="whychoose-card">
+        <div class="whychoose-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#faf6f4"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v22"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 17l4-4 4 4"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M26 13v22"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 13v2"/>
+            <path stroke="#fa8600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M34 33v2"/>
+          </svg>
+        </div>
+        <h3>Reliability and Timeliness</h3>
+        <p>We understand the significance of timely project completion. Our team is dedicated to delivering solutions promptly without compromising on quality, helping you stay ahead of the competition and boost your operational efficiency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Wave Section -->
+  <section class="stats-wave-section">
+    <!-- Top SVG wave -->
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:80px;">
+      <path fill="#e8f1fc" fill-opacity="1" d="M0,40 C480,120 960,0 1440,40 L1440,0 L0,0 Z"></path>
+    </svg>
+    <div class="stats-wave-content">
+      <div class="stats-cards">
+        <div class="stats-card">
+          <span class="stats-icon">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#fa8600" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="20" cy="20" r="12"/>
+                <path d="M20 10v5"/>
+                <path d="M20 35v-5"/>
+                <path d="M30 20h-5"/>
+                <path d="M10 20h5"/>
+              </g>
+            </svg>
+          </span>
+          <h3><span class="stats-num">100 +</span><br>Projects Completed</h3>
+          <p>Power of choices when nothing what we like best principle.</p>
+        </div>
+        <div class="stats-card">
+          <span class="stats-icon">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#fa8600">
+                <circle cx="12" cy="32" r="3"/>
+                <circle cx="28" cy="32" r="3"/>
+                <polygon points="20,10 22,15 27,15 23.5,18 25.5,24 20,21 14.5,24 16.5,18 12,15 18,15"/>
+              </g>
+            </svg>
+          </span>
+          <h3><span class="stats-num">88 +</span><br>Happy Clients</h3>
+          <p>Except to obtain some of advantages from it has any right.</p>
+        </div>
+        <div class="stats-card">
+          <span class="stats-icon">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#fa8600" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="20" cy="15" r="5"/>
+                <ellipse cx="20" cy="30" rx="10" ry="6"/>
+                <circle cx="10" cy="15" r="3"/>
+                <circle cx="30" cy="15" r="3"/>
+              </g>
+            </svg>
+          </span>
+          <h3><span class="stats-num">20 +</span><br>Experienced Team</h3>
+          <p>Complete account of the system and expound actual teachings.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom SVG wave -->
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:70px;">
+      <path fill="#212c46" fill-opacity="1" d="M0,40 C480,0 960,120 1440,40 L1440,80 L0,80 Z"></path>
+    </svg>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-wave-bg">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:54px;">
+        <path fill="#212c46" fill-opacity="1" d="M0,35 C480,75 960,0 1440,40 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+    <div class="footer-content">
+      <div class="footer-columns">
+        <div>
+          <h3>Pan India Sales &amp; Service Support</h3>
+          <ul>
+            <li>Kerala</li>
+            <li>Delhi</li>
+            <li>Hyderabad</li>
+            <li>Gujarat</li>
+            <li>Visakapatnam</li>
+            <li>Pune</li>
+          </ul>
+          <h3>Our Associate Partner</h3>
+          <img src="images/Adhesiomatic1-2048x539.png" alt="Adhesiomatic logo" style="width:170px; margin-bottom:18px;">
+          <h3>Our Branch Offices in India</h3>
+          <div class="branch-offices-group">
+            <div>
+              <strong>Chennai Office</strong>
+              <div>No. 12 Saiva Muthaiya Street, Parrys, Chennai - 600 001.</div>
+            </div>
+            <div>
+              <strong>Bangalore Office</strong>
+              <div>Plot No -173, Near Karnataka Bank, Bommasandra Industrial Area, Bengaluru - 560 099.</div>
+              <div class="branch-offices-group">
+            <div>
+              <strong>Punjab Office</strong>
+              <div>Street No. 3, 2nd Floor Krishna Complex, GTB Nagar Complex, Near Veer Palace, Chandigarh Road, Mundian Kalan, Ludhiana - 141 015.</div>
+            </div>
+            <div>
+              <strong>Mumbai Office</strong>
+              <div>No.200E NTTC Industrial Area, MIDC, Thane - Belapur Road, Kopar Khairane, Navi Mumbai, Maharashtra - 400 705.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p><strong>Industrial Design &amp; Mgf. Solution</strong><br>
+          +91 7200046755 / +91 8056999120<br>
+          info@galexon.com</p>
+          <p><strong>For Robotic Automation</strong><br>
+          +91 9986999120 / +91 7200059256<br>
+          projects@galexonrobotics.com</p>
+          
+          <h3>Just Reach Us</h3>
+          <p><strong>Corporate Office</strong><br>
+          7/50-12-2, Opposite to Corporate Office,<br>
+          Keeranatham, Saravanampatti, Coimbatore - 641035, Tamil Nadu.</p>
+          <p><strong>Manufacturing</strong><br>
+          7/50-12-4, Opposite to Corporate Office, Kallukuli, Keeranatham, Saravanampatti, Coimbatore - 641035, Tamil Nadu.</p>
+          <h3>Worldwide Offices</h3>
+          <p>UAE (Dubai) | Ireland (Dublin)</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/GalexonEngineeringIndustries/" target="_blank" aria-label="Facebook">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <path d="M18.66 16.04h-1.46v6.1h-2.46v-6.1h-1v-2.05h1v-1.19c0-1.4.66-2.23 2.56-2.23h1.55v2.03h-.96c-.32 0-.57.26-.57.58v.81h1.8l-.24 2.05z" fill="#fff"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/galexon-robotics/" target="_blank" aria-label="LinkedIn">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <path d="M23.33 23.06h-2.42v-3.25c0-.78-.28-1.32-.99-1.32-.54 0-.87.36-1.01.71-.05.13-.06.31-.06.49v3.37h-2.42s.03-5.47 0-6.05h2.42v.86c.18-.28.51-.67 1.24-.67 1.08 0 1.89.7 1.89 2.21v3.65zM11.17 15.22c-.83 0-1.37.54-1.37 1.25 0 .7.52 1.25 1.34 1.25h.01c.85 0 1.37-.55 1.37-1.25-.02-.71-.53-1.25-1.35-1.25zm-1.21 7.84H12.4v-6.05h-2.44v6.05z" fill="#fff"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/galexon_robotics/" target="_blank" aria-label="Instagram">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <rect x="10" y="10" width="12" height="12" rx="4" stroke="#fff" stroke-width="2"/>
+                <circle cx="16" cy="16" r="3" stroke="#fff" stroke-width="2"/>
+                <circle cx="21.5" cy="11.5" r="1" fill="#fff"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/@galexonengineeringindustries" target="_blank" aria-label="YouTube">
+              <svg width="32" height="32" fill="none" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" fill="#14adee"/>
+                <rect x="11" y="13" width="10" height="6" rx="2.5" fill="#fff"/>
+                <polygon points="16,15 19,16.5 16,18" fill="#fa8600"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2025 Galexon. All Rights Reserved.</div>
+    </div>
+  </footer>
+    <script src="script.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Services Dropdown
+  document.querySelectorAll('.has-dropdown > a').forEach(function(servicesLink){
+    servicesLink.addEventListener('click', function(e){
+      e.preventDefault();
+      // Close all other dropdowns
+      document.querySelectorAll('.dropdown-menu').forEach(function(d){
+        if(d !== servicesLink.nextElementSibling) d.style.display = 'none';
+      });
+      // Toggle current dropdown
+      var menu = servicesLink.nextElementSibling;
+      menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+    });
+  });
+  // Close dropdown if clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.has-dropdown')) {
+      document.querySelectorAll('.dropdown-menu').forEach(function(d){
+        d.style.display = 'none';
+      });
+    }
+  });
+
+  // Submenu: click-to-toggle inside dropdown  
+  document.querySelectorAll('.has-submenu > a').forEach(function(submenuLink){
+    submenuLink.addEventListener('click', function(e){
+      // You can allow navigation on submenu parent or prevent if it should only open submenu
+      if (submenuLink.nextElementSibling && submenuLink.nextElementSibling.classList.contains('submenu')) {
+        e.preventDefault();
+        // Close all other submenus
+        document.querySelectorAll('.submenu').forEach(function(s){
+          if(s !== submenuLink.nextElementSibling) s.style.display = 'none';
+        });
+        // Toggle current submenu
+        var submenu = submenuLink.nextElementSibling;
+        submenu.style.display = (submenu.style.display === 'flex') ? 'none' : 'flex';
+      } 
+    });
+  });
+  // Close submenu if clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.has-submenu')) {
+      document.querySelectorAll('.submenu').forEach(function(s){
+        s.style.display = 'none';
+      });
+    }
+  });
+
+});
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const sections = document.querySelectorAll('section'); // Select sections you want to animate
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      } else {
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  sections.forEach(section => {
+    section.classList.add('animate-zoom');  // Add initial hidden state
+    observer.observe(section);               // Observe for intersection
+  });
+});
+
+</script>
+
+</body>
+</html>
